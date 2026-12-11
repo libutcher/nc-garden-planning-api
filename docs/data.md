@@ -21,7 +21,7 @@ The source uses two columns per month, corresponding to the first and fifteenth 
 - Spacing is measured between plants in a row.
 - Indoor seed-starting dates are not included. For crops such as tomatoes, the source recommends transplanting outdoors rather than direct sowing.
 
-The version-controlled [JSON dataset](../data/crops.json) is imported into normalized `crops` and `planting_windows` tables by the catalog refresh command (`python -m scripts.refresh_catalog`). Each crop has a stable ID and one or more planting windows. The command updates the source-managed records in a transaction without creating duplicates. On Render, the [cron job](deploy.md#refresh-the-catalog) runs the command separately from the web service.
+The version-controlled [JSON dataset](../data/crops.json) is imported into normalized `crops` and `planting_windows` tables by the catalog refresh command (`python -m scripts.refresh_catalog`). Each crop has a stable ID and one or more planting windows. The command updates the source-managed records in a transaction without creating duplicates. On Render, the web service runs the command as a [pre-deploy step](deploy.md#what-runs-where) before each new version starts.
 
 ## Limitations
 
@@ -36,4 +36,4 @@ The version-controlled [JSON dataset](../data/crops.json) is imported into norma
 2. Update the factual records in `data/crops.json`; keep crop IDs stable.
 3. Retain disjoint windows and method-specific harvest timing.
 4. Run the API tests and review an example calendar and harvest response. If a documented example changes, update the source schema example and regenerate the [API reference](api.md) as described in the [style guide](style-guide.md).
-5. Commit source changes with a note about their provenance. Refresh the local database or [trigger a deployed refresh](deploy.md#refresh-the-catalog) to apply the changes.
+5. Commit source changes with a note about their provenance. Refresh the local database or [deploy the change](deploy.md#refresh-the-catalog) to apply it.
