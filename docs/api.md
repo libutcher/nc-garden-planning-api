@@ -8,8 +8,8 @@ Outdoor planting windows and harvest estimates for selected annual vegetables in
 The API is read-only and returns JSON. No authentication is required.
 
 For a first request, see the [quickstart](quickstart.md). For a multi-request workflow,
-see the [planting schedule tutorial](tutorial.md). The interactive reference is available
-at `/docs`, and the machine-readable contract at `/openapi.json`.
+see the [planting schedule tutorial](tutorial.md). Use the [hosted API](https://nc-garden-planning-api.onrender.com),
+the [interactive reference](https://nc-garden-planning-api.onrender.com/docs), or the [OpenAPI contract](https://nc-garden-planning-api.onrender.com/openapi.json).
 
 ## Endpoints
 

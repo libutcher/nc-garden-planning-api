@@ -4,7 +4,11 @@ A small REST API for planning outdoor vegetable gardens in Central North Carolin
 
 The API uses Python, FastAPI, and PostgreSQL in production, with SQLite for local development. It is a demonstration project, not a comprehensive gardening reference.
 
+Try the [hosted API](https://nc-garden-planning-api.onrender.com) or explore the [interactive API reference](https://nc-garden-planning-api.onrender.com/docs). Follow the [quickstart](docs/quickstart.md) to make your first request without running the API locally.
+
 ## Requirements
+
+To run the API locally:
 
 - [Python 3.12](https://www.python.org/downloads/) with pip and venv.
 - [Git](https://git-scm.com/downloads) to clone the repository.

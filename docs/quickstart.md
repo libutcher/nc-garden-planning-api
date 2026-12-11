@@ -2,45 +2,21 @@
 
 Find out when to plant a vegetable in Central North Carolina, how far apart to space your plants, and how many days to allow for harvest. In this quickstart, you'll look up planting recommendations for arugula and explore the JSON response.
 
+You can use the hosted API immediately or [start your own local instance](#start-the-api-locally).
+
 ## Requirements
 
 - [curl](https://curl.se/download.html) installed in your terminal. The examples use Bash or Zsh.
-- If you need to run the API locally, install [Python 3.12](https://www.python.org/downloads/) with pip and venv, and [Git](https://git-scm.com/downloads).
-
-## Start the API locally
-
-If you already have the base URL of a running API instance, skip to [Send a request](#send-a-request).
-
-1. In your terminal, clone the repository and navigate into it:
-
-   ```sh
-   git clone https://github.com/libutcher/nc-garden-planning-api.git
-   cd nc-garden-planning-api
-   ```
-
-2. Create a virtual environment and install the dependencies:
-
-   ```sh
-   python3 -m venv .venv
-   source .venv/bin/activate
-   pip install -r requirements.txt
-   ```
-
-3. Start the server:
-
-   ```sh
-   uvicorn app.main:app --reload
-   ```
-
-   The API initializes a local SQLite database and listens at `http://localhost:8000`. Keep the server running while you make requests.
 
 ## Send a request
 
-1. In a new terminal, set the base URL. If you're using an existing API instance, replace the local URL with its base URL (without a trailing slash).
+1. In your terminal, set the base URL of the hosted API:
 
    ```sh
-   export BASE_URL=http://localhost:8000
+   export BASE_URL=https://nc-garden-planning-api.onrender.com
    ```
+
+   If you're running the API locally, use `http://localhost:8000` instead. For your own deployed instance, use its base URL without a trailing slash.
 
 2. Verify that the API is ready:
 
@@ -85,8 +61,37 @@ If you already have the base URL of a running API instance, skip to [Send a requ
 
    You can direct sow arugula in two periods: February 1 to March 31 and August 1 to September 30. The days to harvest are an estimate from the outdoor planting date.
 
+## Start the API locally
+
+To run the API locally, install [Python 3.12](https://www.python.org/downloads/) with pip and venv, and [Git](https://git-scm.com/downloads).
+
+1. In your terminal, clone the repository and navigate into it:
+
+   ```sh
+   git clone https://github.com/libutcher/nc-garden-planning-api.git
+   cd nc-garden-planning-api
+   ```
+
+2. Create a virtual environment and install the dependencies:
+
+   ```sh
+   python3 -m venv .venv
+   source .venv/bin/activate
+   pip install -r requirements.txt
+   ```
+
+3. Start the server:
+
+   ```sh
+   uvicorn app.main:app --reload
+   ```
+
+   The API initializes a local SQLite database and listens at `http://localhost:8000`. Keep the server running while you make requests.
+
+In a new terminal, follow [Send a request](#send-a-request) using the local base URL.
+
 ## Next steps
 
 - [Build a planting schedule](tutorial.md) with multiple requests.
 - [Look up endpoints, parameters, and responses](api.md).
-- To experiment interactively, open the `/docs` path on your API's base URL.
+- [Explore the interactive API reference](https://nc-garden-planning-api.onrender.com/docs). For your own instance, append `/docs` to its base URL.
