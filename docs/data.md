@@ -19,7 +19,7 @@ The source uses two columns per month, corresponding to the first and fifteenth 
 - For `seed`, days to harvest are measured from direct sowing outdoors.
 - For `transplant`, days to harvest are measured from the date established seedlings are moved outdoors.
 - Spacing is measured between plants in a row.
-- Indoor seed-starting dates are not included. For crops such as tomatoes, the source recommends outdoor transplantation rather than direct sowing.
+- Indoor seed-starting dates are not included. For crops such as tomatoes, the source recommends transplanting outdoors rather than direct sowing.
 
 The version-controlled [JSON dataset](../data/crops.json) is imported into normalized `crops` and `planting_windows` tables at startup. Each crop has a stable ID and one or more planting windows. The application refreshes the source-managed records in a transaction without creating duplicates.
 

@@ -26,14 +26,14 @@ The web service initializes the source-managed crop catalog in PostgreSQL on sta
 
 - A [GitHub account](https://github.com/) and a fork of the [NC Garden Planning API repository](https://github.com/libutcher/nc-garden-planning-api), or your own copy hosted on GitHub.
 - A [Render account](https://dashboard.render.com/) with access to your copy of the repository.
-- [curl](https://curl.se/download.html) to verify the deployment from your terminal.
+- [curl](https://curl.se/download.html) 7.76.0 or later to verify the deployment from your terminal.
 
 You don't need to install Python or PostgreSQL locally to deploy the API. Render manages the runtime and database.
 
 ## Deploy
 
 1. In the Render Dashboard, select **New** > **Blueprint**.
-2. Connect your copy of the GitHub repository. If prompted, authorize Render to access it.
+2. Connect your copy of the GitHub repository. If prompted to authorize Render, select the GitHub account or organization that owns your copy, choose **Only select repositories**, and grant access to that repository.
 3. Name the Blueprint, select the branch containing the application and [render.yaml](../render.yaml) (typically `main`), and use the default Blueprint path, `render.yaml`.
 4. Review the resources, compute plans, and estimated cost. To customize your deployment, modify the [Blueprint configuration](../render.yaml) in your deployment branch before continuing. See [Render pricing](https://render.com/pricing) and the [Blueprint YAML reference](https://render.com/docs/blueprint-spec).
 5. Select **Deploy Blueprint** and wait for the database and web service to become available.
@@ -53,7 +53,7 @@ curl --fail "$BASE_URL/calendar?month=4&method=seed"
 curl --fail "$BASE_URL/harvest-estimate?crop_id=tomatoes&planting_date=2027-04-15&method=transplant"
 ```
 
-A successful health check returns `{"status":"ok"}`. The other requests should return JSON crop data and harvest dates. Open the web service URL with `/docs` appended to make interactive requests, or follow the [quickstart](quickstart.md).
+A successful health check returns `{"status":"ok"}`. The other requests should return JSON crop data and harvest dates. Append `/docs` to your web service URL to use the interactive API reference, or follow the [quickstart](quickstart.md#send-a-request) using your own deployment URL.
 
 ## Diagnose issues
 

@@ -77,7 +77,7 @@ def render_reference(schema):
         "The API is read-only and returns JSON. No authentication is required.", "",
         "For a first request, see the [quickstart](quickstart.md). For a multi-request workflow,",
         "see the [planting schedule tutorial](tutorial.md). Use the [hosted API](https://nc-garden-planning-api.onrender.com),",
-        "the [interactive reference](https://nc-garden-planning-api.onrender.com/docs), or the [OpenAPI contract](https://nc-garden-planning-api.onrender.com/openapi.json).", "",
+        "the [interactive API reference](https://nc-garden-planning-api.onrender.com/docs), or the [OpenAPI contract](https://nc-garden-planning-api.onrender.com/openapi.json).", "",
         "## Endpoints", "",
         row("Method", "Path", "Summary"),
         row("---", "---", "---"),
