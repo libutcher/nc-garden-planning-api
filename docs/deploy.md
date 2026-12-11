@@ -8,6 +8,8 @@ Follow this guide to deploy your own instance of the NC Garden Planning API on R
 
 The included Blueprint provisions a Python web service to handle API requests and a PostgreSQL database to store the crop catalog. Render connects the two resources over its private network.
 
+If you already have access to a running API instance and only want to make requests, follow the [quickstart](quickstart.md) instead.
+
 ## Architecture
 
 ```mermaid
@@ -51,7 +53,7 @@ curl --fail "$BASE_URL/calendar?month=4&method=seed"
 curl --fail "$BASE_URL/harvest-estimate?crop_id=tomatoes&planting_date=2027-04-15&method=transplant"
 ```
 
-A successful health check returns `{"status":"ok"}`. The other requests should return JSON crop data and harvest dates. Open the web service URL with `/docs` appended to make interactive requests.
+A successful health check returns `{"status":"ok"}`. The other requests should return JSON crop data and harvest dates. Open the web service URL with `/docs` appended to make interactive requests, or follow the [quickstart](quickstart.md).
 
 ## Diagnose issues
 
@@ -59,3 +61,7 @@ A successful health check returns `{"status":"ok"}`. The other requests should r
 - **Startup or health check fails:** Check the service logs and verify the Blueprint's `DATABASE_URL` reference, database status, and web service region. Do not print or share the connection string.
 - **Requests fail after deployment:** Check that the web service and PostgreSQL database are healthy, then retry the request.
 
+## Next steps
+
+- [Make your first API request](quickstart.md) using the URL of your own deployment.
+- [Build a planting schedule](tutorial.md) with the API.

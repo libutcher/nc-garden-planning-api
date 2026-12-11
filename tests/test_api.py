@@ -1,6 +1,7 @@
 import os
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 from fastapi.testclient import TestClient
@@ -24,6 +25,18 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertIn("/harvest-estimate", response.json()["paths"])
         self.assertEqual(self.client.get("/docs").status_code, 200)
+
+    def test_service_overview(self):
+        response = self.client.get("/")
+        self.assertEqual(response.status_code, 200)
+        data = response.json()
+        self.assertEqual(data["region"], "Central North Carolina")
+        self.assertEqual(data["typical_hardiness_zones"], ["7b", "8a"])
+        self.assertEqual(data["hardiness_zone_map_year"], 2023)
+        self.assertEqual(data["hardiness_zone_source"], "https://planthardiness.ars.usda.gov/")
+        self.assertNotEqual(data["source"], data["hardiness_zone_source"])
+        self.assertEqual(data["docs"], "/docs")
+        self.assertEqual(data["health"], "/health")
 
     def test_crop_catalog(self):
         response = self.client.get("/crops")
@@ -49,6 +62,8 @@ class ApiTests(unittest.TestCase):
         self.assertTrue(all(entry["window"]["method"] == "transplant" for entry in entries))
         self.assertEqual(self.client.get("/calendar?month=1").json(), [])
         self.assertEqual(self.client.get("/calendar?month=13").status_code, 422)
+        self.assertEqual(self.client.get("/crops?month=13").status_code, 422)
+        self.assertEqual(self.client.get("/crops?month=0").status_code, 422)
         self.assertEqual(self.client.get("/calendar?month=4&method=invalid").status_code, 422)
         self.assertEqual(self.client.get("/calendar").status_code, 422)
 
@@ -79,6 +94,30 @@ class ApiTests(unittest.TestCase):
             "/harvest-estimate?crop_id=tomatoes&method=seed&planting_date=2027-04-15"
         ).status_code, 422)
         self.assertEqual(self.client.get(url.replace("tomatoes", "missing") + "2027-04-15").status_code, 404)
+
+    def test_actionable_error_messages(self):
+        cases = [
+            ("/crops/not-a-crop", 404, "Crop not found. Use GET /crops to find a valid crop ID."),
+            ("/harvest-estimate?crop_id=tomatoes&method=seed&planting_date=2027-04-15", 422,
+             "The planting method is not recommended for this crop. Use GET /crops/{crop_id} to check its supported methods."),
+            ("/harvest-estimate?crop_id=tomatoes&method=transplant&planting_date=2027-04-14", 422,
+             "The planting date is outside the recommended windows for this crop and method. Use GET /crops/{crop_id} to check its planting windows."),
+        ]
+        for path, status, message in cases:
+            with self.subTest(path=path):
+                response = self.client.get(path)
+                self.assertEqual(response.status_code, status)
+                self.assertEqual(response.json(), {"detail": message})
+
+    def test_harvest_overflow_error(self):
+        with patch("app.main.timedelta", side_effect=OverflowError):
+            response = self.client.get(
+                "/harvest-estimate?crop_id=tomatoes&method=transplant&planting_date=2027-04-15"
+            )
+        self.assertEqual(response.status_code, 422)
+        self.assertEqual(response.json(), {"detail":
+            "The estimated harvest date falls outside the supported date range. Enter an earlier planting date."
+        })
 
     def test_reinitialization_is_idempotent(self):
         before = self.client.get("/crops").json()
