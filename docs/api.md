@@ -28,8 +28,8 @@ at `/docs`, and the machine-readable contract at `/openapi.json`.
 
 Find the API reference, data source, and health endpoint.
 
-Hardiness zones provide geographic context only; they do not determine
-planting windows or imply that the recommendations apply elsewhere.
+Planting windows are specific to Central North Carolina and may not
+apply to other regions with the same USDA plant hardiness zones.
 
 #### Responses
 
@@ -62,10 +62,13 @@ Check that the database is reachable.
 
 `GET /crops`
 
-List crops. Optional filters match a planting window; all windows for matching crops are returned.
+List crops and their recommended planting windows. Use the optional filters to find
+crops you can plant in a given month, using a particular planting method, or both.
+If you use both filters, a crop must have a planting window that matches both.
 
-When both filters are present, at least one window must match both.
-Omit both filters to list every crop. Returns an empty array if nothing matches.
+The response includes all planting windows for each matching crop, not just the
+ones that match your filters. If you omit both filters, the API returns every
+crop. If no crops match, it returns an empty array.
 
 #### Parameters
 

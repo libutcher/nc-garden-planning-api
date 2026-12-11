@@ -25,7 +25,7 @@ METHOD_NOT_RECOMMENDED = (
 )
 DATE_NOT_RECOMMENDED = (
     "The planting date is outside the recommended windows for this crop and method."
-    "Use GET /crops/{crop_id} to check its planting windows."
+    " Use GET /crops/{crop_id} to check its planting windows."
 )
 HARVEST_OUT_OF_RANGE = (
     "The estimated harvest date falls outside the supported date range. Enter an earlier planting date."
@@ -225,8 +225,8 @@ def create_app(database_url=None, sqlite_path=None):
     def overview():
         """Find the API reference, data source, and health endpoint.
 
-        Hardiness zones provide geographic context only; they do not determine
-        planting windows or imply that the recommendations apply elsewhere.
+        Planting windows are specific to Central North Carolina and may not
+        apply to other regions with the same USDA plant hardiness zones.
         """
         return {
             "name": app.title,
@@ -255,10 +255,13 @@ def create_app(database_url=None, sqlite_path=None):
     @app.get("/crops", summary="List crops", response_model=list[Crop], tags=["Crops"],
              responses={422: {"model": ValidationErrorResponse}, 503: error_response(CATALOG_UNAVAILABLE)})
     def list_crops(month: OptionalMonth = None, method: MethodFilter = None):
-        """List crops. Optional filters match a planting window; all windows for matching crops are returned.
+        """List crops and their recommended planting windows. Use the optional filters to find
+        crops you can plant in a given month, using a particular planting method, or both.
+        If you use both filters, a crop must have a planting window that matches both.
 
-        When both filters are present, at least one window must match both.
-        Omit both filters to list every crop. Returns an empty array if nothing matches.
+        The response includes all planting windows for each matching crop, not just the
+        ones that match your filters. If you omit both filters, the API returns every
+        crop. If no crops match, it returns an empty array.
         """
         return [crop_response(c) for c in read_crops()
                 if any(matches(w, month, method) for w in c["planting_windows"])]
