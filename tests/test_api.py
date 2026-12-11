@@ -26,6 +26,26 @@ class ApiTests(unittest.TestCase):
         self.assertIn("/harvest-estimate", response.json()["paths"])
         self.assertEqual(self.client.get("/docs").status_code, 200)
 
+    def test_portfolio_cors(self):
+        origin = "https://libutcher.github.io"
+        response = self.client.get("/crops/arugula", headers={"Origin": origin})
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.headers["access-control-allow-origin"], origin)
+        self.assertNotIn("access-control-allow-credentials", response.headers)
+
+        denied = self.client.get("/crops/arugula", headers={"Origin": "https://unrelated.example"})
+        self.assertNotIn("access-control-allow-origin", denied.headers)
+
+        allowed = self.client.options("/calendar", headers={
+            "Origin": origin, "Access-Control-Request-Method": "GET"
+        })
+        self.assertEqual(allowed.status_code, 200)
+        self.assertEqual(allowed.headers["access-control-allow-origin"], origin)
+        denied = self.client.options("/calendar", headers={
+            "Origin": origin, "Access-Control-Request-Method": "POST"
+        })
+        self.assertEqual(denied.status_code, 400)
+
     def test_service_overview(self):
         response = self.client.get("/")
         self.assertEqual(response.status_code, 200)

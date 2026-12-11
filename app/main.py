@@ -7,6 +7,7 @@ from enum import Enum
 from typing import Annotated, Any, Literal
 
 from fastapi import FastAPI, HTTPException, Path, Query
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, ConfigDict, Field
 
 from app.db import Database
@@ -206,6 +207,15 @@ def create_app(database_url=None, sqlite_path=None):
             f"Source: [NC State Extension planting calendar]({SOURCE_URL})."
         ),
         lifespan=lifespan,
+    )
+
+    # Permit the public portfolio to read the public API from a browser.
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=["https://libutcher.github.io"],
+        allow_methods=["GET"],
+        allow_headers=[],
+        allow_credentials=False,
     )
 
     def read_crops():
