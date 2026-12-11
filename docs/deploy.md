@@ -30,23 +30,12 @@ The web service initializes the source-managed crop catalog in PostgreSQL on sta
 
 You don't need to install Python or PostgreSQL locally to deploy the API. Render manages the runtime and database.
 
-## Review resource plans
-
-The Blueprint uses entry-level paid plans for the web service and PostgreSQL database, with 1 GB of database storage. This configuration avoids inactivity-based spin-down and free database expiration.
-
-| Resource | Compute plan | Storage |
-| --- | --- | --- |
-| Web service | `0.5c-512mb` | Ephemeral filesystem |
-| PostgreSQL | `0.1c-256mb` | 1 GB |
-
-If you need more capacity, adjust the `plan` values and database `diskSizeGB` in your copy of [render.yaml](../render.yaml), then commit and push the changes to your deployment branch. Review [Render's pricing](https://render.com/pricing) and the [Blueprint YAML reference](https://render.com/docs/blueprint-spec) for supported plan IDs and storage options.
-
 ## Deploy
 
 1. In the Render Dashboard, select **New** > **Blueprint**.
 2. Connect your copy of the GitHub repository. If prompted, authorize Render to access it.
 3. Name the Blueprint, select the branch containing the application and [render.yaml](../render.yaml) (typically `main`), and use the default Blueprint path, `render.yaml`.
-4. Review the resources, selected plans, and estimated cost before continuing.
+4. Review the resources, compute plans, and estimated cost. To customize your deployment, modify the [Blueprint configuration](../render.yaml) in your deployment branch before continuing. See [Render pricing](https://render.com/pricing) and the [Blueprint YAML reference](https://render.com/docs/blueprint-spec).
 5. Select **Deploy Blueprint** and wait for the database and web service to become available.
 6. Copy the web service URL from the Render Dashboard.
 
