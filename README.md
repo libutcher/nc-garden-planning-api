@@ -37,3 +37,9 @@ To run the same suite against a dedicated PostgreSQL **test** database, set `TES
 The initial catalog represents 11 annual vegetables from Table 1 of [Central North Carolina Planting Calendar for Annual Vegetables, Fruits, and Herbs](https://content.ces.ncsu.edu/central-north-carolina-planting-calendar-for-annual-vegetables-fruits-and-herbs), NC State Extension, July 8, 2016 (AG-756-01), by Lucy Bradley, Chris Gunter, Julieta Sherk, and Liz Driscoll.
 
 The API independently structures selected factual planting windows, in-row spacing, and days to maturity. It does not reproduce the full calendar. Planting windows are approximate outdoor recommendations, not guarantees. Local weather, cultivar, and growing conditions affect results.
+
+## Documentation
+
+- [Quickstart and API reference](docs/api.md)
+- [Deploy to Render](docs/deploy.md)
+- [Data and methodology](docs/data.md)
