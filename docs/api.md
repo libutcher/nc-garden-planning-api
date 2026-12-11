@@ -135,11 +135,10 @@ Days to harvest are measured from outdoor planting, not indoor seed starting.
 
 `GET /calendar`
 
-List individual planting windows that overlap the selected month.
+Find recommended planting windows for a given month. Optionally filter by planting method.
 
-Unlike the crop list, this endpoint only returns windows that match the filters.
-Each matching window is returned in full, even if it spans multiple months.
-Returns an empty array if nothing matches.
+Each result includes the full planting window, even if it extends beyond the
+selected month. If no planting windows match, the API returns an empty array.
 
 #### Parameters
 

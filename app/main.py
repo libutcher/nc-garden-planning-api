@@ -278,11 +278,10 @@ def create_app(database_url=None, sqlite_path=None):
     @app.get("/calendar", summary="List planting windows", response_model=list[CalendarEntry], tags=["Planning"],
              responses={422: {"model": ValidationErrorResponse}, 503: error_response(CATALOG_UNAVAILABLE)})
     def calendar(month: Month, method: MethodFilter = None):
-        """List individual planting windows that overlap the selected month.
+        """Find recommended planting windows for a given month. Optionally filter by planting method.
 
-        Unlike the crop list, this endpoint only returns windows that match the filters.
-        Each matching window is returned in full, even if it spans multiple months.
-        Returns an empty array if nothing matches.
+        Each result includes the full planting window, even if it extends beyond the
+        selected month. If no planting windows match, the API returns an empty array.
         """
         return [{"crop_id": c["id"], "crop_name": c["name"], "window": window_response(w)}
                 for c in read_crops() for w in c["planting_windows"] if matches(w, month, method)]
