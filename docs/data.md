@@ -33,7 +33,7 @@ The version-controlled [JSON dataset](../data/crops.json) is imported into norma
 ## Maintain the catalog
 
 1. Check the source for changes before editing a crop.
-2. Update the factual records in `data/crops.json`; keep crop IDs stable.
+2. Update the factual records in `data/crops.json`; keep crop IDs stable. Removing a crop from the file does not remove it from an existing database.
 3. Retain disjoint windows and method-specific harvest timing.
 4. Run the API tests and review an example calendar and harvest response. If a documented example changes, update the source schema example and regenerate the [API reference](api.md) as described in the [style guide](style-guide.md).
 5. Commit source changes with a note about their provenance. Refresh the local database or [deploy the change](deploy.md#refresh-the-catalog) to apply it.

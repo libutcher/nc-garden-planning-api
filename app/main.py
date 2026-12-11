@@ -215,7 +215,8 @@ def create_app(database_url=None, sqlite_path=None):
         try:
             return db.crops()
         except Exception:
-            logger.exception("Unable to read crop catalog")
+            logger.exception("Unable to read crop catalog. If the database is new, "
+                             "run python -m scripts.refresh_catalog.")
             raise HTTPException(503, CATALOG_UNAVAILABLE) from None
 
     def find_crop(crop_id):
@@ -251,7 +252,8 @@ def create_app(database_url=None, sqlite_path=None):
             with db.connect() as conn:
                 conn.execute("SELECT 1 FROM crops LIMIT 1").fetchone()
         except Exception:
-            logger.exception("Database health check failed")
+            logger.exception("Database health check failed. If the database is new, "
+                             "run python -m scripts.refresh_catalog.")
             raise HTTPException(503, DATABASE_UNAVAILABLE) from None
         return {"status": "ok"}
 
