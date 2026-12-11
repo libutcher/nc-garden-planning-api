@@ -17,7 +17,7 @@ The zone metadata is based on the [2023 USDA Plant Hardiness Zone Map](https://p
 The source uses two columns per month, corresponding to the first and fifteenth of each month, and identifies recommendations for direct-seeding and transplanting. The catalog treats each column as a half-month slot (1–24), consolidates adjacent slots for the same method into one window, and retains separate spring and fall windows.
 
 - For `seed`, days to harvest are measured from direct sowing outdoors.
-- For `transplant`, days to harvest are measured from transplanting.
+- For `transplant`, days to harvest are measured from the date established seedlings are moved outdoors.
 - Spacing is measured between plants in a row.
 - Indoor seed-starting dates are not included. For crops such as tomatoes, the source recommends outdoor transplantation rather than direct seeding.
 
