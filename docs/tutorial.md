@@ -1,12 +1,12 @@
 # Build a planting schedule
 
-In this tutorial, you'll use the API to find vegetables to direct-sow in April, select a crop, and estimate when you can harvest it. You'll build a simple example schedule for a Central North Carolina garden without writing a client application.
+In this tutorial, you'll use the API to find vegetables to direct sow in April, select a crop, and estimate when you can harvest it. You'll build a simple example schedule for a Central North Carolina garden without writing a client application.
 
 ## Before you begin
 
 Complete the [quickstart](quickstart.md), including setting the `BASE_URL` environment variable in your current terminal.
 
-## 1. Find crops to direct-sow in April
+## 1. Find crops to direct sow in April
 
 Request planting windows that overlap April, filtering by the `seed` method:
 

@@ -83,7 +83,7 @@ If you already have the base URL of a running API instance, skip to [Send a requ
    }
    ```
 
-   Arugula can be direct-sown in two periods: February 1 to March 31 and August 1 to September 30. The days to harvest are an estimate from the outdoor planting date.
+   You can direct sow arugula in two periods: February 1 to March 31 and August 1 to September 30. The days to harvest are an estimate from the outdoor planting date.
 
 ## Next steps
 

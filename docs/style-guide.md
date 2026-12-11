@@ -34,7 +34,7 @@ Link to the relevant document rather than maintaining the same instructions in m
 | --- | --- |
 | crop | A vegetable represented in the catalog. |
 | planting window | A recurring inclusive period recommended for outdoor planting. |
-| direct sowing | Planting seeds outdoors in their growing location; the API value is `seed`. |
+| direct sow, direct sowing | Planting seeds outdoors in their growing location; the API value is `seed`. Use without a hyphen in prose. |
 | transplanting | Planting a seedling outdoors; the API value is `transplant`. |
 | estimated harvest dates | A calculated earliest and latest harvest date, not a prediction or guarantee. |
 | USDA plant hardiness zone | Climate context based on winter temperatures; not a planting calendar or a substitute for regional recommendations. |
