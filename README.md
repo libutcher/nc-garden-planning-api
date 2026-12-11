@@ -61,7 +61,7 @@ The catalog contains 11 selected annual vegetables from [NC State Extension's Ce
 - [Quickstart: Make your first API request](docs/quickstart.md)
 - [Tutorial: Build a planting schedule](docs/tutorial.md)
 - [API reference](docs/api.md)
-- [Deploy to Render](docs/deploy.md)
+- [Deploy your own instance on Render](docs/deploy.md)
 - [Data and methodology](docs/data.md)
 
 ## Contribute to the documentation

@@ -2,14 +2,16 @@
 
 Use the NC Garden Planning API to retrieve planting recommendations for a crop. The API returns JSON and does not require authentication.
 
-## Before you begin
+## Requirements
 
-- [Run the API locally](../README.md#run-locally) or [deploy it to Render](deploy.md).
-- Use a terminal with [curl](https://curl.se/download.html) installed. The examples use Bash or Zsh.
+- The base URL of a running API instance. If you don't have one, [run the API locally](../README.md#run-locally) or [deploy your own instance on Render](deploy.md).
+- [curl](https://curl.se/download.html) installed in your terminal. The examples use Bash or Zsh.
+
+You don't need API credentials, a database, or a Render account to make requests to an existing instance.
 
 ## Send a request
 
-1. In a new terminal, set the base URL. If you're using Render, replace the local URL with the HTTPS URL of your web service (without a trailing slash).
+1. In a new terminal, set the base URL. For a hosted instance, replace the local URL with its HTTPS base URL (without a trailing slash).
 
    ```sh
    export BASE_URL=http://localhost:8000
@@ -21,7 +23,7 @@ Use the NC Garden Planning API to retrieve planting recommendations for a crop. 
    curl --fail-with-body --silent --show-error "$BASE_URL/health"
    ```
 
-   A successful response is `{"status":"ok"}`. If the service is unavailable, check your terminal or [deployment logs](deploy.md#diagnose-issues).
+   A successful response is `{"status":"ok"}`. If the service is unavailable, check the base URL and retry. If you're hosting the service yourself, check your terminal or [deployment logs](deploy.md#diagnose-issues).
 
 3. Request the planting recommendations for arugula:
 
