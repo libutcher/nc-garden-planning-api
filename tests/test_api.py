@@ -25,6 +25,18 @@ class ApiTests(unittest.TestCase):
         self.assertIn("/harvest-estimate", response.json()["paths"])
         self.assertEqual(self.client.get("/docs").status_code, 200)
 
+    def test_service_overview(self):
+        response = self.client.get("/")
+        self.assertEqual(response.status_code, 200)
+        data = response.json()
+        self.assertEqual(data["region"], "Central North Carolina")
+        self.assertEqual(data["typical_hardiness_zones"], ["7b", "8a"])
+        self.assertEqual(data["hardiness_zone_map_year"], 2023)
+        self.assertEqual(data["hardiness_zone_source"], "https://planthardiness.ars.usda.gov/")
+        self.assertNotEqual(data["source"], data["hardiness_zone_source"])
+        self.assertEqual(data["docs"], "/docs")
+        self.assertEqual(data["health"], "/health")
+
     def test_crop_catalog(self):
         response = self.client.get("/crops")
         self.assertEqual(response.status_code, 200)

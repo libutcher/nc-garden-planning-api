@@ -13,6 +13,9 @@ from app.db import Database
 
 SOURCE_URL = "https://content.ces.ncsu.edu/central-north-carolina-planting-calendar-for-annual-vegetables-fruits-and-herbs"
 REGION = "Central North Carolina"
+TYPICAL_HARDINESS_ZONES = ["7b", "8a"]
+HARDINESS_ZONE_MAP_YEAR = 2023
+HARDINESS_ZONE_SOURCE = "https://planthardiness.ars.usda.gov/"
 logger = logging.getLogger(__name__)
 
 
@@ -54,6 +57,21 @@ class HarvestEstimate(BaseModel):
     planting_date: date
     earliest_harvest: date
     latest_harvest: date
+
+
+class ServiceOverview(BaseModel):
+    name: str
+    region: str
+    typical_hardiness_zones: list[str] = Field(
+        description="Typical USDA plant hardiness zones in the region, for context only. "
+        "Planting recommendations are specific to Central North Carolina."
+    )
+    hardiness_zone_map_year: int = Field(description="Edition year of the USDA plant hardiness zone map.")
+    hardiness_zone_source: str = Field(description="Source of the regional hardiness zone information.")
+    docs: str
+    openapi: str
+    source: str
+    health: str
 
 
 class Error(BaseModel):
@@ -132,11 +150,20 @@ def create_app(database_url=None, sqlite_path=None):
             raise HTTPException(404, "Crop not found.")
         return crop
 
-    @app.get("/", tags=["Service"])
+    @app.get("/", response_model=ServiceOverview, tags=["Service"])
     def overview():
         """Find the API reference, data source, and health endpoint."""
-        return {"name": app.title, "region": REGION, "docs": "/docs",
-                "openapi": "/openapi.json", "source": SOURCE_URL, "health": "/health"}
+        return {
+            "name": app.title,
+            "region": REGION,
+            "typical_hardiness_zones": TYPICAL_HARDINESS_ZONES,
+            "hardiness_zone_map_year": HARDINESS_ZONE_MAP_YEAR,
+            "hardiness_zone_source": HARDINESS_ZONE_SOURCE,
+            "docs": "/docs",
+            "openapi": "/openapi.json",
+            "source": SOURCE_URL,
+            "health": "/health",
+        }
 
     @app.get("/health", tags=["Service"], responses={503: {"model": Error}})
     def health():
