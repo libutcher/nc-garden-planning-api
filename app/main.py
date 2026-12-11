@@ -72,7 +72,7 @@ HARVEST_EXAMPLE = {
 
 class Boundary(BaseModel):
     month: int = Field(ge=1, le=12, description="Calendar month (1 = January, 12 = December).")
-    half: int = Field(ge=1, le=2, description="1 = days 1–14; 2 = day 15 through the last day of the month.")
+    half: int = Field(ge=1, le=2, description="1 = days 1–14; 2 = day 15 through the last day of the month, including February 29 in leap years.")
 
 
 class Window(BaseModel):
@@ -132,6 +132,9 @@ class Health(BaseModel):
 
 
 class Error(BaseModel):
+    """Application error. For HTTP 503, wait and retry; if unavailable after
+    a cold start, check the service logs and database health."""
+
     detail: str = Field(description="Human-readable error message and recovery guidance, when available.")
 
 
@@ -144,6 +147,9 @@ class ValidationIssue(BaseModel):
 
 
 class ValidationErrorResponse(BaseModel):
+    """Request validation errors. Inspect the field locations and messages,
+    correct the request, and retry."""
+
     detail: list[ValidationIssue] = Field(description="Validation errors associated with the request.")
 
 
@@ -217,7 +223,11 @@ def create_app(database_url=None, sqlite_path=None):
 
     @app.get("/", summary="Overview", response_model=ServiceOverview, tags=["Service"])
     def overview():
-        """Find the API reference, data source, and health endpoint."""
+        """Find the API reference, data source, and health endpoint.
+
+        Hardiness zones provide geographic context only; they do not determine
+        planting windows or imply that the recommendations apply elsewhere.
+        """
         return {
             "name": app.title,
             "region": REGION,
@@ -245,7 +255,11 @@ def create_app(database_url=None, sqlite_path=None):
     @app.get("/crops", summary="List crops", response_model=list[Crop], tags=["Crops"],
              responses={422: {"model": ValidationErrorResponse}, 503: error_response(CATALOG_UNAVAILABLE)})
     def list_crops(month: OptionalMonth = None, method: MethodFilter = None):
-        """List crops. Optional filters match a planting window; all windows for matching crops are returned."""
+        """List crops. Optional filters match a planting window; all windows for matching crops are returned.
+
+        When both filters are present, at least one window must match both.
+        Omit both filters to list every crop. Returns an empty array if nothing matches.
+        """
         return [crop_response(c) for c in read_crops()
                 if any(matches(w, month, method) for w in c["planting_windows"])]
 
@@ -253,13 +267,22 @@ def create_app(database_url=None, sqlite_path=None):
              responses={404: error_response(CROP_NOT_FOUND), 422: {"model": ValidationErrorResponse},
                         503: error_response(CATALOG_UNAVAILABLE)})
     def get_crop(crop_id: CropPath):
-        """Get spacing and seasonal planting windows for one crop by its stable ID."""
+        """Get spacing and seasonal planting windows for one crop by its stable ID.
+
+        Planting windows recur each year and have inclusive half-month boundaries.
+        Days to harvest are measured from outdoor planting, not indoor seed starting.
+        """
         return crop_response(find_crop(crop_id))
 
     @app.get("/calendar", summary="List planting windows", response_model=list[CalendarEntry], tags=["Planning"],
              responses={422: {"model": ValidationErrorResponse}, 503: error_response(CATALOG_UNAVAILABLE)})
     def calendar(month: Month, method: MethodFilter = None):
-        """List individual planting windows that overlap the selected month."""
+        """List individual planting windows that overlap the selected month.
+
+        Unlike the crop list, this endpoint only returns windows that match the filters.
+        Each matching window is returned in full, even if it spans multiple months.
+        Returns an empty array if nothing matches.
+        """
         return [{"crop_id": c["id"], "crop_name": c["name"], "window": window_response(w)}
                 for c in read_crops() for w in c["planting_windows"] if matches(w, month, method)]
 
@@ -282,7 +305,12 @@ def create_app(database_url=None, sqlite_path=None):
                  503: error_response(CATALOG_UNAVAILABLE),
              })
     def harvest_estimate(crop_id: CropQuery, planting_date: PlantingDate, method: PlantingMethod):
-        """Estimate a harvest date range for a supported outdoor planting date and method."""
+        """Estimate a harvest date range for a supported outdoor planting date and method.
+
+        Adds the minimum and maximum days to harvest for the matching planting window.
+        The estimates do not account for actual growing conditions. An unsupported
+        method or out-of-season planting date returns HTTP 422 with recovery guidance.
+        """
         crop = find_crop(crop_id)
         slot = (planting_date.month - 1) * 2 + (1 if planting_date.day < 15 else 2)
         method_windows = [w for w in crop["planting_windows"] if w["method"] == method]

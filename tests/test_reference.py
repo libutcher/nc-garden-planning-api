@@ -10,24 +10,26 @@ from fastapi.testclient import TestClient
 
 from app.main import create_app
 
-REFERENCE = Path(__file__).resolve().parents[1] / "docs" / "api.md"
+DOCS = Path(__file__).resolve().parents[1] / "docs"
 
 
 class ReferenceTests(unittest.TestCase):
     def test_documented_request_response_pairs(self):
-        text = REFERENCE.read_text(encoding="utf-8")
-        pairs = re.findall(
-            r'curl "\$BASE_URL([^"]+)"\n```\s+```json\s+(.*?)\s+```',
-            text, flags=re.DOTALL,
-        )
-        self.assertEqual(len(pairs), 2)
+        pairs = []
+        for name in ("quickstart.md", "tutorial.md"):
+            text = (DOCS / name).read_text(encoding="utf-8")
+            pairs.extend(re.findall(
+                r'curl( -i)? "\$BASE_URL([^"]+)"\s*```(?:(?!```).)*?```json\s+(.*?)\s+```',
+                text, flags=re.DOTALL,
+            ))
+        self.assertEqual(len(pairs), 3)
         with tempfile.TemporaryDirectory() as directory, TestClient(create_app(
             os.getenv("TEST_DATABASE_URL", ""), str(Path(directory) / "reference.db")
         )) as client:
-            for path, example in pairs:
+            for headers, path, example in pairs:
                 with self.subTest(path=path):
                     response = client.get(path)
-                    self.assertEqual(response.status_code, 200)
+                    self.assertEqual(response.status_code, 422 if headers else 200)
                     self.assertEqual(response.json(), json.loads(example))
 
     def test_harvest_error_contract(self):
@@ -86,3 +88,14 @@ class ReferenceTests(unittest.TestCase):
                 self.assertEqual(field["examples"][0], overview[name])
             self.assertEqual(components["Health"]["properties"]["status"]["examples"][0],
                              client.get("/health").json()["status"])
+
+    def test_generated_reference_matches_openapi(self):
+        from scripts.generate_reference import render_reference
+
+        with tempfile.TemporaryDirectory() as directory, TestClient(create_app(
+            os.getenv("TEST_DATABASE_URL", ""), str(Path(directory) / "schema.db")
+        )) as client:
+            self.assertEqual(
+                (DOCS / "api.md").read_text(encoding="utf-8"),
+                render_reference(client.get("/openapi.json").json()),
+            )
