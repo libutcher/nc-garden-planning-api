@@ -7,8 +7,6 @@ Find out when to plant a vegetable in Central North Carolina, how far apart to s
 - The base URL of a running API instance. If you don't have one, [run the API locally](../README.md#run-locally) or [deploy your own instance on Render](deploy.md).
 - [curl](https://curl.se/download.html) installed in your terminal. The examples use Bash or Zsh.
 
-The API does not require authentication.
-
 ## Send a request
 
 1. In a new terminal, set the base URL. For a hosted instance, replace the local URL with its HTTPS base URL (without a trailing slash).
