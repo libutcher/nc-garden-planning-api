@@ -1,0 +1,244 @@
+[
+  {
+    "id": "arugula",
+    "name": "Arugula",
+    "spacing_inches_min": 6,
+    "spacing_inches_max": 9,
+    "planting_windows": [
+      {
+        "method": "seed",
+        "start_slot": 3,
+        "end_slot": 6,
+        "days_to_harvest_min": 40,
+        "days_to_harvest_max": 50
+      },
+      {
+        "method": "seed",
+        "start_slot": 15,
+        "end_slot": 18,
+        "days_to_harvest_min": 40,
+        "days_to_harvest_max": 50
+      }
+    ]
+  },
+  {
+    "id": "bush-snap-beans",
+    "name": "Bush snap beans",
+    "spacing_inches_min": 2,
+    "spacing_inches_max": 2,
+    "planting_windows": [
+      {
+        "method": "seed",
+        "start_slot": 6,
+        "end_slot": 18,
+        "days_to_harvest_min": 50,
+        "days_to_harvest_max": 55
+      }
+    ]
+  },
+  {
+    "id": "beets",
+    "name": "Beets",
+    "spacing_inches_min": 2,
+    "spacing_inches_max": 2,
+    "planting_windows": [
+      {
+        "method": "seed",
+        "start_slot": 5,
+        "end_slot": 7,
+        "days_to_harvest_min": 55,
+        "days_to_harvest_max": 60
+      },
+      {
+        "method": "seed",
+        "start_slot": 14,
+        "end_slot": 17,
+        "days_to_harvest_min": 55,
+        "days_to_harvest_max": 60
+      }
+    ]
+  },
+  {
+    "id": "broccoli",
+    "name": "Broccoli",
+    "spacing_inches_min": 18,
+    "spacing_inches_max": 18,
+    "planting_windows": [
+      {
+        "method": "transplant",
+        "start_slot": 4,
+        "end_slot": 7,
+        "days_to_harvest_min": 70,
+        "days_to_harvest_max": 80
+      },
+      {
+        "method": "transplant",
+        "start_slot": 15,
+        "end_slot": 17,
+        "days_to_harvest_min": 70,
+        "days_to_harvest_max": 80
+      }
+    ]
+  },
+  {
+    "id": "carrots",
+    "name": "Carrots",
+    "spacing_inches_min": 2,
+    "spacing_inches_max": 2,
+    "planting_windows": [
+      {
+        "method": "seed",
+        "start_slot": 3,
+        "end_slot": 6,
+        "days_to_harvest_min": 75,
+        "days_to_harvest_max": 80
+      },
+      {
+        "method": "seed",
+        "start_slot": 12,
+        "end_slot": 17,
+        "days_to_harvest_min": 75,
+        "days_to_harvest_max": 80
+      }
+    ]
+  },
+  {
+    "id": "sweet-corn",
+    "name": "Sweet corn",
+    "spacing_inches_min": 12,
+    "spacing_inches_max": 12,
+    "planting_windows": [
+      {
+        "method": "seed",
+        "start_slot": 6,
+        "end_slot": 10,
+        "days_to_harvest_min": 85,
+        "days_to_harvest_max": 90
+      }
+    ]
+  },
+  {
+    "id": "cucumbers",
+    "name": "Cucumbers",
+    "spacing_inches_min": 12,
+    "spacing_inches_max": 12,
+    "planting_windows": [
+      {
+        "method": "seed",
+        "start_slot": 8,
+        "end_slot": 15,
+        "days_to_harvest_min": 56,
+        "days_to_harvest_max": 65
+      },
+      {
+        "method": "transplant",
+        "start_slot": 8,
+        "end_slot": 15,
+        "days_to_harvest_min": 28,
+        "days_to_harvest_max": 37
+      }
+    ]
+  },
+  {
+    "id": "leaf-lettuce",
+    "name": "Leaf lettuce",
+    "spacing_inches_min": 6,
+    "spacing_inches_max": 6,
+    "planting_windows": [
+      {
+        "method": "seed",
+        "start_slot": 3,
+        "end_slot": 8,
+        "days_to_harvest_min": 40,
+        "days_to_harvest_max": 50
+      },
+      {
+        "method": "seed",
+        "start_slot": 15,
+        "end_slot": 18,
+        "days_to_harvest_min": 40,
+        "days_to_harvest_max": 50
+      },
+      {
+        "method": "transplant",
+        "start_slot": 3,
+        "end_slot": 8,
+        "days_to_harvest_min": 15,
+        "days_to_harvest_max": 25
+      },
+      {
+        "method": "transplant",
+        "start_slot": 15,
+        "end_slot": 18,
+        "days_to_harvest_min": 15,
+        "days_to_harvest_max": 25
+      }
+    ]
+  },
+  {
+    "id": "radishes",
+    "name": "Radishes",
+    "spacing_inches_min": 1,
+    "spacing_inches_max": 1,
+    "planting_windows": [
+      {
+        "method": "seed",
+        "start_slot": 3,
+        "end_slot": 12,
+        "days_to_harvest_min": 20,
+        "days_to_harvest_max": 25
+      },
+      {
+        "method": "seed",
+        "start_slot": 15,
+        "end_slot": 17,
+        "days_to_harvest_min": 20,
+        "days_to_harvest_max": 25
+      }
+    ]
+  },
+  {
+    "id": "summer-squash",
+    "name": "Summer squash",
+    "spacing_inches_min": 24,
+    "spacing_inches_max": 24,
+    "planting_windows": [
+      {
+        "method": "seed",
+        "start_slot": 7,
+        "end_slot": 15,
+        "days_to_harvest_min": 50,
+        "days_to_harvest_max": 60
+      },
+      {
+        "method": "transplant",
+        "start_slot": 7,
+        "end_slot": 15,
+        "days_to_harvest_min": 30,
+        "days_to_harvest_max": 40
+      }
+    ]
+  },
+  {
+    "id": "tomatoes",
+    "name": "Tomatoes",
+    "spacing_inches_min": 18,
+    "spacing_inches_max": 18,
+    "planting_windows": [
+      {
+        "method": "transplant",
+        "start_slot": 8,
+        "end_slot": 13,
+        "days_to_harvest_min": 75,
+        "days_to_harvest_max": 85
+      },
+      {
+        "method": "transplant",
+        "start_slot": 15,
+        "end_slot": 15,
+        "days_to_harvest_min": 75,
+        "days_to_harvest_max": 85
+      }
+    ]
+  }
+]
