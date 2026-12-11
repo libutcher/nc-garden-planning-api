@@ -132,8 +132,8 @@ class Health(BaseModel):
 
 
 class Error(BaseModel):
-    """Application error. For HTTP 503, wait and retry; if unavailable after
-    a cold start, check the service logs and database health."""
+    """Application error. For HTTP 503, wait and retry. If you operate the service
+    and it remains unavailable, check the service logs and database health."""
 
     detail: str = Field(description="Human-readable error message and recovery guidance, when available.")
 

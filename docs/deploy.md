@@ -30,14 +30,16 @@ The web service initializes the source-managed crop catalog in PostgreSQL on sta
 
 You don't need to install Python or PostgreSQL locally to deploy the API. Render manages the runtime and database.
 
-## Choose resource plans
+## Review resource plans
 
-The Blueprint defaults to free plans for both the web service and PostgreSQL database so you can try the project without committing to paid compute. Choose plans based on your budget and availability requirements before deploying.
+The Blueprint uses entry-level paid plans for the web service and PostgreSQL database, with 1 GB of database storage. This configuration avoids inactivity-based spin-down and free database expiration.
 
-- For a short-term experiment, keep the free plans if your workspace is eligible. Render allows one active free PostgreSQL database per workspace.
-- For a longer-lived deployment, consider paid plans to avoid web service cold starts and database expiration.
+| Resource | Compute plan | Storage |
+| --- | --- | --- |
+| Web service | `0.5c-512mb` | Ephemeral filesystem |
+| PostgreSQL | `0.1c-256mb` | 1 GB |
 
-To choose different plans, edit the `plan` values for the web service and database in your copy of [`render.yaml`](../render.yaml). Commit and push the changes to your deployment branch. Review [Render's pricing](https://render.com/pricing) and the [Blueprint YAML reference](https://render.com/docs/blueprint-spec) for available plan IDs.
+If you need more capacity, adjust the `plan` values and database `diskSizeGB` in your copy of [render.yaml](../render.yaml), then commit and push the changes to your deployment branch. Review [Render's pricing](https://render.com/pricing) and the [Blueprint YAML reference](https://render.com/docs/blueprint-spec) for supported plan IDs and storage options.
 
 ## Deploy
 
@@ -64,18 +66,15 @@ curl --fail "$BASE_URL/harvest-estimate?crop_id=tomatoes&planting_date=2027-04-1
 
 A successful health check returns `{"status":"ok"}`. The other requests should return JSON crop data and harvest dates. Open the web service URL with `/docs` appended to make interactive requests, or follow the [quickstart](quickstart.md).
 
-## Limitations of free plans
+## Manage deployment costs
 
-Render free web services spin down after 15 minutes of inactivity; the first request may take longer. Free PostgreSQL databases expire after 30 days. The API can recreate its catalog from the version-controlled JSON file. If you need persistent database availability beyond the free plan's lifetime, choose a paid database plan.
-
-Free services also count toward your workspace's included build minutes and bandwidth. Check your usage and any spend limits in the Render Dashboard before upgrading or exceeding included usage. For details, see [Render free instances](https://render.com/docs/free) and [pricing](https://render.com/pricing).
+Render bills for the selected compute resources and database storage. Review your estimated cost before deploying, monitor usage in the Render Dashboard, and consult [Render pricing](https://render.com/pricing) before changing plans or storage. Paid resources remain subject to billing even when idle.
 
 ## Diagnose issues
 
 - **Build fails:** Check the Build Logs for dependency installation or Python version errors.
 - **Startup or health check fails:** Check the service logs and verify the Blueprint's `DATABASE_URL` reference, database status, and web service region. Do not print or share the connection string.
-- **First request is slow:** Allow the free web instance to wake up and retry.
-- **Database expired:** Provision a new database and update the Blueprint's database reference; startup will recreate the catalog.
+- **Requests fail after deployment:** Check that the web service and PostgreSQL database are healthy, then retry the request.
 
 ## Next steps
 

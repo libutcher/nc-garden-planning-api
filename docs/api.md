@@ -337,8 +337,8 @@ method or out-of-season planting date returns HTTP 422 with recovery guidance.
 
 ### Error
 
-Application error. For HTTP 503, wait and retry; if unavailable after
-a cold start, check the service logs and database health.
+Application error. For HTTP 503, wait and retry. If you operate the service
+and it remains unavailable, check the service logs and database health.
 
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |

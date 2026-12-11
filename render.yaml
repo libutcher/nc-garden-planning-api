@@ -2,7 +2,7 @@ services:
   - type: web
     name: nc-garden-planning-api
     runtime: python
-    plan: free
+    plan: 0.5c-512mb
     buildCommand: pip install -r requirements.txt
     startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /health
@@ -13,5 +13,6 @@ services:
           property: connectionString
 databases:
   - name: nc-garden-planning-db
-    plan: free
+    plan: 0.1c-256mb
+    diskSizeGB: 1
     ipAllowList: []
