@@ -26,6 +26,7 @@ Link to the relevant document rather than maintaining the same instructions in m
 - Use fenced code blocks with a language identifier (`sh`, `json`, or `python`).
 - Use descriptive link text rather than "click here."
 - Use complete sentences in descriptions. Keep labels and headings concise.
+- Use “to” for date ranges in prose (February 1 to March 31). Use an unspaced en dash for date ranges in tables and compact labels (February 1–March 31), and for numeric ranges (40–50 days).
 
 ## Terminology
 

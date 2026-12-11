@@ -14,7 +14,7 @@ Request planting windows that overlap April, filtering by the `seed` method:
 curl --fail-with-body --silent --show-error "$BASE_URL/calendar?month=4&method=seed"
 ```
 
-Look for the entry with `crop_id` set to `sweet-corn`. It contains a planting window from March 15 through May 31 and a harvest estimate of 85–90 days from outdoor sowing.
+Look for the entry with `crop_id` set to `sweet-corn`. It contains a planting window from March 15 to May 31 and a harvest estimate of 85–90 days from outdoor sowing.
 
 The calendar returns only matching windows, while the crop endpoint returns all windows for a matching crop.
 
