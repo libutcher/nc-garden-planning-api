@@ -2,7 +2,7 @@
 
 Use this guide to host an independent instance of the NC Garden Planning API on Render. The included Blueprint provisions a Python web service to handle API requests and a PostgreSQL database to store the crop catalog. Render connects the two resources over its private network.
 
-If you already have access to a running API instance and only want to make requests, follow the [quickstart](quickstart.md) instead. You don't need a Render account to use an existing instance.
+If you already have access to a running API instance and only want to make requests, follow the [quickstart](quickstart.md) instead.
 
 ## Architecture
 
