@@ -1,0 +1,90 @@
+import os
+import tempfile
+import unittest
+from pathlib import Path
+
+from fastapi.testclient import TestClient
+
+from app.main import create_app
+
+
+class ApiTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.sqlite_path = str(Path(self.tmp.name) / "test.db")
+        self.url = os.getenv("TEST_DATABASE_URL", "")
+        self.client = TestClient(create_app(self.url, self.sqlite_path))
+        self.client.__enter__()
+        self.addCleanup(self.client.__exit__, None, None, None)
+
+    def test_health_and_reference(self):
+        self.assertEqual(self.client.get("/health").json(), {"status": "ok"})
+        response = self.client.get("/openapi.json")
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("/harvest-estimate", response.json()["paths"])
+        self.assertEqual(self.client.get("/docs").status_code, 200)
+
+    def test_crop_catalog(self):
+        response = self.client.get("/crops")
+        self.assertEqual(response.status_code, 200)
+        crops = response.json()
+        self.assertEqual(len(crops), 11)
+        self.assertEqual(len({c["id"] for c in crops}), 11)
+        arugula = self.client.get("/crops/arugula").json()
+        self.assertEqual(arugula["spacing_inches_min"], 6)
+        self.assertEqual(arugula["planting_windows"][0]["start"], {"month": 2, "half": 1})
+        self.assertEqual(arugula["planting_windows"][1]["end"], {"month": 9, "half": 2})
+        self.assertEqual(self.client.get("/crops/not-a-crop").status_code, 404)
+
+    def test_month_and_method_filters(self):
+        crops = self.client.get("/crops", params={"month": 4, "method": "seed"}).json()
+        ids = {crop["id"] for crop in crops}
+        self.assertIn("sweet-corn", ids)
+        self.assertNotIn("tomatoes", ids)
+        self.assertNotIn("arugula", ids)
+        entries = self.client.get("/calendar", params={"month": 4, "method": "transplant"}).json()
+        self.assertTrue(entries)
+        self.assertIn("tomatoes", {entry["crop_id"] for entry in entries})
+        self.assertTrue(all(entry["window"]["method"] == "transplant" for entry in entries))
+        self.assertEqual(self.client.get("/calendar?month=1").json(), [])
+        self.assertEqual(self.client.get("/calendar?month=13").status_code, 422)
+        self.assertEqual(self.client.get("/calendar?month=4&method=invalid").status_code, 422)
+        self.assertEqual(self.client.get("/calendar").status_code, 422)
+
+    def test_harvest_estimate(self):
+        response = self.client.get("/harvest-estimate", params={
+            "crop_id": "arugula", "planting_date": "2028-02-29", "method": "seed"
+        })
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["earliest_harvest"], "2028-04-09")
+        self.assertEqual(response.json()["latest_harvest"], "2028-04-19")
+
+    def test_method_specific_harvest_days(self):
+        def estimate(method):
+            return self.client.get("/harvest-estimate", params={
+                "crop_id": "cucumbers", "planting_date": "2027-04-15", "method": method
+            }).json()
+        self.assertEqual(estimate("seed")["earliest_harvest"], "2027-06-10")
+        self.assertEqual(estimate("transplant")["earliest_harvest"], "2027-05-13")
+
+    def test_date_boundary_and_errors(self):
+        url = "/harvest-estimate?crop_id=tomatoes&method=transplant&planting_date="
+        self.assertEqual(self.client.get(url + "2027-04-14").status_code, 422)
+        self.assertEqual(self.client.get(url + "2027-04-15").status_code, 200)
+        self.assertEqual(self.client.get(url + "2027-08-14").status_code, 200)
+        self.assertEqual(self.client.get(url + "2027-08-15").status_code, 422)
+        self.assertEqual(self.client.get(url + "2027-02-30").status_code, 422)
+        self.assertEqual(self.client.get(
+            "/harvest-estimate?crop_id=tomatoes&method=seed&planting_date=2027-04-15"
+        ).status_code, 422)
+        self.assertEqual(self.client.get(url.replace("tomatoes", "missing") + "2027-04-15").status_code, 404)
+
+    def test_reinitialization_is_idempotent(self):
+        before = self.client.get("/crops").json()
+        with TestClient(create_app(self.url, self.sqlite_path)) as restarted:
+            self.assertEqual(restarted.get("/crops").json(), before)
+
+
+if __name__ == "__main__":
+    unittest.main()
