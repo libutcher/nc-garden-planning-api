@@ -5,6 +5,7 @@ import re
 import tempfile
 import unittest
 from pathlib import Path
+from datetime import date
 
 from fastapi.testclient import TestClient
 
@@ -22,7 +23,7 @@ class ReferenceTests(unittest.TestCase):
                 r'curl( -i)? "\$BASE_URL([^"]+)"\s*```(?:(?!```).)*?```json\s+(.*?)\s+```',
                 text, flags=re.DOTALL,
             ))
-        self.assertEqual(len(pairs), 3)
+        self.assertEqual(len(pairs), 5)
         with tempfile.TemporaryDirectory() as directory, TestClient(create_app(
             os.getenv("TEST_DATABASE_URL", ""), str(Path(directory) / "reference.db")
         )) as client:
@@ -99,3 +100,28 @@ class ReferenceTests(unittest.TestCase):
                 (DOCS / "api.md").read_text(encoding="utf-8"),
                 render_reference(client.get("/openapi.json").json()),
             )
+
+    def test_tutorial_schedule_matches_api(self):
+        text = (DOCS / "tutorial.md").read_text(encoding="utf-8")
+        with tempfile.TemporaryDirectory() as directory, TestClient(create_app(
+            os.getenv("TEST_DATABASE_URL", ""), str(Path(directory) / "schedule.db")
+        )) as client:
+            for crop_id in ("radishes", "summer-squash", "sweet-corn"):
+                with self.subTest(crop_id=crop_id):
+                    crop = client.get(f"/crops/{crop_id}").json()
+                    response = client.get("/harvest-estimate", params={
+                        "crop_id": crop_id, "planting_date": "2027-04-15", "method": "seed"
+                    })
+                    self.assertEqual(response.status_code, 200)
+                    estimate = response.json()
+                    start = date.fromisoformat(estimate["earliest_harvest"])
+                    end = date.fromisoformat(estimate["latest_harvest"])
+                    spacing = crop["spacing_inches_min"]
+                    self.assertEqual(spacing, crop["spacing_inches_max"])
+                    unit = "inch" if spacing == 1 else "inches"
+                    harvest = f"{start:%B} {start.day}–{end.day}, {end.year}"
+                    self.assertEqual(start.month, end.month)
+                    self.assertIn(
+                        f"| {crop['name']} | Direct sowing | {spacing} {unit} | April 15, 2027 | {harvest} |",
+                        text,
+                    )

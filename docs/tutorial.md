@@ -1,6 +1,6 @@
 # Build a planting schedule
 
-In this tutorial, you'll use the API to find vegetables to direct sow in April, select a crop, and estimate when you can harvest it. By the end, you'll have a planting schedule with a crop, planting method, recommended spacing, planting date, and estimated harvest dates.
+In this tutorial, you'll use the API to find vegetables to direct sow in April and estimate when you can harvest them. By the end, you'll have a planting schedule for three crops, including their planting methods, recommended spacing, planting dates, and estimated harvest dates.
 
 ## Before you begin
 
@@ -14,23 +14,59 @@ Request planting windows that overlap April, filtering by the `seed` method:
 curl --fail-with-body --silent --show-error "$BASE_URL/calendar?month=4&method=seed"
 ```
 
-Look for the entry with `crop_id` set to `sweet-corn`. It contains a planting window from March 15 to May 31 and a harvest estimate of 85–90 days from outdoor sowing.
+Look for the entries for radishes (`radishes`), summer squash (`summer-squash`), and sweet corn (`sweet-corn`). All three have planting windows that include April 15. They mature at different rates, so you can plant them on the same date and harvest them at different times.
 
-The calendar returns only matching windows, while the crop endpoint returns all windows for a matching crop.
+## 2. Check the crops' planting recommendations
 
-## 2. Check the crop's planting recommendations
-
-Retrieve sweet corn by its ID:
+Retrieve the three crops by their IDs:
 
 ```sh
+curl --fail-with-body --silent --show-error "$BASE_URL/crops/radishes"
+curl --fail-with-body --silent --show-error "$BASE_URL/crops/summer-squash"
 curl --fail-with-body --silent --show-error "$BASE_URL/crops/sweet-corn"
 ```
 
-The crop's recommended in-row spacing is 12 inches. Choose April 15, 2027, as an example planting date within the recommended window.
+Use the `spacing_inches_min` and `spacing_inches_max` values in each response to determine recommended in-row spacing. Radishes need 1 inch, summer squash needs 24 inches, and sweet corn needs 12 inches.
+
+Choose April 15, 2027, as the planting date for all three crops. Each crop has a recommended direct sowing window that includes this date.
 
 ## 3. Estimate harvest dates
 
-Send the crop ID, planting method, and date to the harvest estimate endpoint:
+For each crop, send its ID, planting method, and date to the harvest estimate endpoint.
+
+For radishes:
+
+```sh
+curl "$BASE_URL/harvest-estimate?crop_id=radishes&planting_date=2027-04-15&method=seed"
+```
+
+```json
+{
+  "crop_id": "radishes",
+  "method": "seed",
+  "planting_date": "2027-04-15",
+  "earliest_harvest": "2027-05-05",
+  "latest_harvest": "2027-05-10"
+}
+```
+
+For summer squash:
+
+```sh
+curl "$BASE_URL/harvest-estimate?crop_id=summer-squash&planting_date=2027-04-15&method=seed"
+```
+
+```json
+{
+  "crop_id": "summer-squash",
+  "method": "seed",
+  "planting_date": "2027-04-15",
+  "earliest_harvest": "2027-06-04",
+  "latest_harvest": "2027-06-14"
+}
+```
+
+For sweet corn:
 
 ```sh
 curl "$BASE_URL/harvest-estimate?crop_id=sweet-corn&planting_date=2027-04-15&method=seed"
@@ -46,15 +82,19 @@ curl "$BASE_URL/harvest-estimate?crop_id=sweet-corn&planting_date=2027-04-15&met
 }
 ```
 
-You now have the data needed for a planting schedule:
+## 4. Build a planting schedule
+
+Combine the spacing and estimated harvest dates from the responses to create your schedule, ordered by estimated harvest date:
 
 | Crop | Method | In-row spacing | Planting date | Estimated harvest dates |
 | --- | --- | --- | --- | --- |
+| Radishes | Direct sowing | 1 inch | April 15, 2027 | May 5–10, 2027 |
+| Summer squash | Direct sowing | 24 inches | April 15, 2027 | June 4–14, 2027 |
 | Sweet corn | Direct sowing | 12 inches | April 15, 2027 | July 9–14, 2027 |
 
-The API does not save the schedule. You can use these values in your own application or spreadsheet. Harvest timing is approximate and varies with cultivar, weather, and site conditions.
+You now have three crops to plant in April, with estimated harvest dates spanning May to July. Use this schedule as a starting point for your own application or spreadsheet. The API does not calculate garden bed capacity or save the schedule. Harvest timing is approximate and varies with cultivar, weather, and site conditions.
 
-## 4. Recover from an unsupported planting date
+## 5. Recover from an unsupported planting date
 
 Try estimating harvest dates for March 14, one day before the window starts:
 
@@ -74,4 +114,4 @@ Use the crop's planting windows to select a supported date and retry the request
 
 ## Next steps
 
-Try the same workflow with a different crop or planting method. See the [API reference](api.md) for available filters and response fields, and [data and methodology](data.md) for the geographic scope and limitations.
+Try the same workflow with different crops, planting dates, or planting methods. See the [API reference](api.md) for available filters and response fields, and [data and methodology](data.md) for the geographic scope and limitations.
