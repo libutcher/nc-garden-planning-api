@@ -47,6 +47,12 @@ These dates are estimates, not guarantees of maturity.
 
 The machine-readable contract is at `/openapi.json`; the interactive reference is at `/docs`.
 
+### Get service overview
+
+`GET /`
+
+Returns the service name, geographic scope, typical USDA hardiness zones, map edition year, separate planting calendar and zone-map source URLs, and links to the API reference and health endpoint. The zones are contextual metadata, not a filter or a guarantee that the planting calendar applies elsewhere in those zones.
+
 ### List crops
 
 `GET /crops`

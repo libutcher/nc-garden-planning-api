@@ -6,6 +6,12 @@ The initial catalog is based on selected factual values from Table 1 of [Central
 
 The initial subset is arugula, bush snap beans, beets, broccoli, carrots, sweet corn, cucumbers, leaf lettuce, radishes, summer squash, and tomatoes. The original calendar is the authoritative reference; this independent demo does not reproduce the full publication.
 
+## Geographic scope and hardiness zones
+
+Planting recommendations are specific to Central North Carolina, primarily USDA plant hardiness zones 7b and 8a. They are not generalizable to all locations within these zones.
+
+The zone metadata is based on the [2023 USDA Plant Hardiness Zone Map](https://planthardiness.ars.usda.gov/) and regional context from [NC State Extension](https://content.ces.ncsu.edu/design-tips-for-working-with-native-plants). Hardiness zones describe winter temperatures; they are not a substitute for local frost dates or growing-season conditions. The zones are informational and do not determine the API's planting windows. The planting calendar and zone map are separate data sources.
+
 ## Transform the calendar
 
 The source uses two columns per month, corresponding to the first and fifteenth of each month, and identifies recommendations for direct-seeding and transplanting. The catalog treats each column as a half-month slot (1–24), consolidates adjacent slots for the same method into one window, and retains separate spring and fall windows.
