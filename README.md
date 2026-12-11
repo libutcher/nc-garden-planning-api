@@ -4,9 +4,14 @@ A small REST API for planning outdoor vegetable gardens in Central North Carolin
 
 The API uses Python, FastAPI, and PostgreSQL in production, with SQLite for local development. It is a demonstration project, not a comprehensive gardening reference.
 
-## Run locally
+## Requirements
 
-Requires Python 3.12.
+- [Python 3.12](https://www.python.org/downloads/) with pip and venv.
+- [PostgreSQL](https://www.postgresql.org/download/) (optional for local development; the default SQLite database is included with Python).
+
+Python dependencies are listed in [requirements.txt](requirements.txt) and installed in the steps below.
+
+## Run locally
 
 ```sh
 python -m venv .venv
