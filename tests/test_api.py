@@ -6,6 +6,7 @@ from pathlib import Path
 
 from fastapi.testclient import TestClient
 
+from app.db import Database
 from app.main import create_app
 
 
@@ -15,6 +16,8 @@ class ApiTests(unittest.TestCase):
         self.addCleanup(self.tmp.cleanup)
         self.sqlite_path = str(Path(self.tmp.name) / "test.db")
         self.url = os.getenv("TEST_DATABASE_URL", "")
+        self.db = Database(self.url, self.sqlite_path)
+        self.db.refresh_catalog()
         self.client = TestClient(create_app(self.url, self.sqlite_path))
         self.client.__enter__()
         self.addCleanup(self.client.__exit__, None, None, None)
@@ -139,10 +142,33 @@ class ApiTests(unittest.TestCase):
             "The estimated harvest date falls outside the supported date range. Enter an earlier planting date."
         })
 
-    def test_reinitialization_is_idempotent(self):
+    def test_refresh_is_idempotent(self):
         before = self.client.get("/crops").json()
-        with TestClient(create_app(self.url, self.sqlite_path)) as restarted:
-            self.assertEqual(restarted.get("/crops").json(), before)
+        self.db.refresh_catalog()
+        self.assertEqual(self.client.get("/crops").json(), before)
+
+    def test_restart_does_not_refresh_catalog(self):
+        # Modify a source-managed row; only an explicit refresh should restore it.
+        with self.db.connect() as conn:
+            self.db.execute(conn, "UPDATE crops SET name = ? WHERE id = ?",
+                            ("Changed name", "arugula"))
+        try:
+            with TestClient(create_app(self.url, self.sqlite_path)) as restarted:
+                self.assertEqual(restarted.get("/crops/arugula").json()["name"], "Changed name")
+        finally:
+            self.db.refresh_catalog()
+        self.assertEqual(self.client.get("/crops/arugula").json()["name"], "Arugula")
+
+    def test_uninitialized_database_recovers_without_restart(self):
+        path = str(Path(self.tmp.name) / "empty.db")
+        # Use an isolated SQLite database even in the PostgreSQL test run.
+        with TestClient(create_app("", path)) as client:
+            self.assertFalse(Path(path).exists())
+            self.assertEqual(client.get("/health").status_code, 503)
+            self.assertEqual(client.get("/crops").status_code, 503)
+            Database("", path).refresh_catalog()
+            self.assertEqual(client.get("/health").status_code, 200)
+            self.assertEqual(client.get("/crops/arugula").status_code, 200)
 
 
 if __name__ == "__main__":

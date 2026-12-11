@@ -35,9 +35,15 @@ class Database:
     def execute(self, conn, sql, params=()):
         return conn.execute(sql.replace("?", "%s") if self.url else sql, params)
 
-    def initialize(self):
+    def refresh_catalog(self):
+        """Create the schema and refresh source-managed rows in one transaction."""
         crops = json.loads(DATA.read_text(encoding="utf-8"))
+        if not crops:
+            raise ValueError("Crop catalog must not be empty")
         with self.connect() as conn:
+            if not self.url:
+                # SQLite does not implicitly begin a transaction for DDL.
+                conn.execute("BEGIN")
             conn.execute("""
                 CREATE TABLE IF NOT EXISTS crops (
                     id TEXT PRIMARY KEY,
@@ -74,13 +80,32 @@ class Database:
                     """, (crop["id"], w["method"], w["start_slot"], w["end_slot"],
                           w["days_to_harvest_min"], w["days_to_harvest_max"]))
 
+        return len(crops)
+
     def crops(self):
+        # Read crops and windows in a single statement so concurrent refreshes
+        # cannot produce a mixture of old and new rows.
         with self.connect() as conn:
-            crops = {r["id"]: {**dict(r), "planting_windows": []}
-                     for r in conn.execute("SELECT * FROM crops ORDER BY name")}
-            for row in conn.execute(
-                "SELECT * FROM planting_windows ORDER BY crop_id, start_slot, method"
-            ):
-                window = dict(row)
-                crops[window.pop("crop_id")]["planting_windows"].append(window)
+            crops = {}
+            for row in conn.execute("""
+                SELECT c.id, c.name, c.spacing_inches_min, c.spacing_inches_max,
+                       w.method, w.start_slot, w.end_slot,
+                       w.days_to_harvest_min, w.days_to_harvest_max
+                FROM crops c
+                LEFT JOIN planting_windows w ON w.crop_id = c.id
+                ORDER BY c.name, c.id, w.start_slot, w.method
+            """):
+                crop = crops.setdefault(row["id"], {
+                    "id": row["id"], "name": row["name"],
+                    "spacing_inches_min": row["spacing_inches_min"],
+                    "spacing_inches_max": row["spacing_inches_max"],
+                    "planting_windows": [],
+                })
+                if row["method"] is not None:
+                    crop["planting_windows"].append({
+                        key: row[key] for key in (
+                            "method", "start_slot", "end_slot",
+                            "days_to_harvest_min", "days_to_harvest_max",
+                        )
+                    })
         return list(crops.values())

@@ -1,7 +1,6 @@
 """REST endpoints for outdoor planting in Central North Carolina."""
 import logging
 import os
-from contextlib import asynccontextmanager
 from datetime import date, timedelta
 from enum import Enum
 from typing import Annotated, Any, Literal
@@ -193,11 +192,6 @@ def create_app(database_url=None, sqlite_path=None):
         sqlite_path or os.getenv("SQLITE_PATH", "garden.db"),
     )
 
-    @asynccontextmanager
-    async def lifespan(application):
-        db.initialize()
-        yield
-
     app = FastAPI(
         title="NC Garden Planning API",
         version="0.1.0",
@@ -206,7 +200,6 @@ def create_app(database_url=None, sqlite_path=None):
             "Central North Carolina. Dates are approximate and vary with weather and cultivar. "
             f"Source: [NC State Extension planting calendar]({SOURCE_URL})."
         ),
-        lifespan=lifespan,
     )
 
     # Permit the public portfolio to read the public API from a browser.

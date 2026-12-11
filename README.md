@@ -21,7 +21,7 @@ Python dependencies are listed in [requirements.txt](requirements.txt) and insta
 
 Follow the [quickstart](docs/quickstart.md#start-the-api-locally) to install the dependencies, start the server, and make your first request.
 
-The app initializes a local SQLite database on startup. To use PostgreSQL instead, set `DATABASE_URL` to a PostgreSQL connection URL before starting the app.
+Initialize or refresh the local SQLite database with `python -m scripts.refresh_catalog` before starting the app. To use PostgreSQL instead, set `DATABASE_URL` to a PostgreSQL connection URL before running both commands. On Render, a separate cron job refreshes the catalog; see the [deployment guide](docs/deploy.md#what-runs-where).
 
 ## Test
 

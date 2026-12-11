@@ -9,9 +9,15 @@ from datetime import date
 
 from fastapi.testclient import TestClient
 
+from app.db import Database
 from app.main import create_app
 
 DOCS = Path(__file__).resolve().parents[1] / "docs"
+
+
+def seeded_app(url, path):
+    Database(url, path).refresh_catalog()
+    return create_app(url, path)
 
 
 class ReferenceTests(unittest.TestCase):
@@ -24,7 +30,7 @@ class ReferenceTests(unittest.TestCase):
                 text, flags=re.DOTALL,
             ))
         self.assertEqual(len(pairs), 5)
-        with tempfile.TemporaryDirectory() as directory, TestClient(create_app(
+        with tempfile.TemporaryDirectory() as directory, TestClient(seeded_app(
             os.getenv("TEST_DATABASE_URL", ""), str(Path(directory) / "reference.db")
         )) as client:
             for headers, path, example in pairs:
@@ -34,7 +40,7 @@ class ReferenceTests(unittest.TestCase):
                     self.assertEqual(response.json(), json.loads(example))
 
     def test_harvest_error_contract(self):
-        with tempfile.TemporaryDirectory() as directory, TestClient(create_app(
+        with tempfile.TemporaryDirectory() as directory, TestClient(seeded_app(
             os.getenv("TEST_DATABASE_URL", ""), str(Path(directory) / "schema.db")
         )) as client:
             schema = client.get("/openapi.json").json()
@@ -44,7 +50,7 @@ class ReferenceTests(unittest.TestCase):
                              {"Error", "ValidationErrorResponse"})
 
     def test_openapi_descriptions_and_examples(self):
-        with tempfile.TemporaryDirectory() as directory, TestClient(create_app(
+        with tempfile.TemporaryDirectory() as directory, TestClient(seeded_app(
             os.getenv("TEST_DATABASE_URL", ""), str(Path(directory) / "schema.db")
         )) as client:
             schema = client.get("/openapi.json").json()
@@ -93,7 +99,7 @@ class ReferenceTests(unittest.TestCase):
     def test_generated_reference_matches_openapi(self):
         from scripts.generate_reference import render_reference
 
-        with tempfile.TemporaryDirectory() as directory, TestClient(create_app(
+        with tempfile.TemporaryDirectory() as directory, TestClient(seeded_app(
             os.getenv("TEST_DATABASE_URL", ""), str(Path(directory) / "schema.db")
         )) as client:
             self.assertEqual(
@@ -103,7 +109,7 @@ class ReferenceTests(unittest.TestCase):
 
     def test_tutorial_schedule_matches_api(self):
         text = (DOCS / "tutorial.md").read_text(encoding="utf-8")
-        with tempfile.TemporaryDirectory() as directory, TestClient(create_app(
+        with tempfile.TemporaryDirectory() as directory, TestClient(seeded_app(
             os.getenv("TEST_DATABASE_URL", ""), str(Path(directory) / "schedule.db")
         )) as client:
             for crop_id in ("radishes", "summer-squash", "sweet-corn"):
