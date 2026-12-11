@@ -1,6 +1,6 @@
 # Build a planting schedule
 
-In this tutorial, you'll use the API to find vegetables to direct sow in April, select a crop, and estimate when you can harvest it. You'll build a simple example schedule for a Central North Carolina garden without writing a client application.
+In this tutorial, you'll use the API to find vegetables to direct sow in April, select a crop, and estimate when you can harvest it. By the end, you'll have a planting schedule with a crop, planting method, recommended spacing, planting date, and estimated harvest dates.
 
 ## Before you begin
 
