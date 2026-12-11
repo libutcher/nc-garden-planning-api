@@ -11,33 +11,11 @@ The API uses Python, FastAPI, and PostgreSQL in production, with SQLite for loca
 - [curl](https://curl.se/download.html) to run the request examples.
 - [PostgreSQL](https://www.postgresql.org/download/) (optional for local development; the default SQLite database is included with Python).
 
-Python dependencies are listed in [requirements.txt](requirements.txt) and installed in the steps below.
+Python dependencies are listed in [requirements.txt](requirements.txt) and installed during local setup.
 
 ## Run locally
 
-In a Bash or Zsh terminal, clone the repository and navigate into it:
-
-```sh
-git clone https://github.com/libutcher/nc-garden-planning-api.git
-cd nc-garden-planning-api
-```
-
-Create a virtual environment, install the dependencies, and start the server:
-
-```sh
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-uvicorn app.main:app --reload
-```
-
-Keep the server running. In a new terminal, verify that the API is ready:
-
-```sh
-curl --fail-with-body --silent --show-error http://localhost:8000/health
-```
-
-Expect `{"status":"ok"}`. Open [the interactive API reference](http://localhost:8000/docs) or follow the [quickstart](docs/quickstart.md) to make your first crop request.
+Follow the [quickstart](docs/quickstart.md#start-the-api-locally) to install the dependencies, start the server, and make your first request.
 
 The app initializes a local SQLite database on startup. To use PostgreSQL instead, set `DATABASE_URL` to a PostgreSQL connection URL before starting the app.
 

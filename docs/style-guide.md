@@ -6,8 +6,8 @@ Use these conventions when contributing to the NC Garden Planning API documentat
 
 | User need | Content type | Location |
 | --- | --- | --- |
-| Get the project running | Setup and orientation | [README](../README.md) |
-| Make a first successful request | Quickstart | [Quickstart](quickstart.md) |
+| Understand the project and development prerequisites | Setup and orientation | [README](../README.md) |
+| Start the API and make a first successful request | Quickstart | [Quickstart](quickstart.md) |
 | Complete a realistic workflow | Tutorial | [Planting schedule tutorial](tutorial.md) |
 | Look up a contract detail | Reference | [API reference](api.md) |
 | Deploy or troubleshoot the service | How-to guide | [Deployment guide](deploy.md) |

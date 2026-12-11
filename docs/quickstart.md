@@ -4,12 +4,39 @@ Find out when to plant a vegetable in Central North Carolina, how far apart to s
 
 ## Requirements
 
-- The base URL of a running API instance. If you don't have one, [run the API locally](../README.md#run-locally) or [deploy your own instance on Render](deploy.md).
 - [curl](https://curl.se/download.html) installed in your terminal. The examples use Bash or Zsh.
+- If you need to run the API locally, install [Python 3.12](https://www.python.org/downloads/) with pip and venv, and [Git](https://git-scm.com/downloads).
+
+## Start the API locally
+
+If you already have the base URL of a running API instance, skip to [Send a request](#send-a-request).
+
+1. In your terminal, clone the repository and navigate into it:
+
+   ```sh
+   git clone https://github.com/libutcher/nc-garden-planning-api.git
+   cd nc-garden-planning-api
+   ```
+
+2. Create a virtual environment and install the dependencies:
+
+   ```sh
+   python3 -m venv .venv
+   source .venv/bin/activate
+   pip install -r requirements.txt
+   ```
+
+3. Start the server:
+
+   ```sh
+   uvicorn app.main:app --reload
+   ```
+
+   The API initializes a local SQLite database and listens at `http://localhost:8000`. Keep the server running while you make requests.
 
 ## Send a request
 
-1. In a new terminal, set the base URL. For a hosted instance, replace the local URL with its HTTPS base URL (without a trailing slash).
+1. In a new terminal, set the base URL. If you're using an existing API instance, replace the local URL with its base URL (without a trailing slash).
 
    ```sh
    export BASE_URL=http://localhost:8000
@@ -21,7 +48,7 @@ Find out when to plant a vegetable in Central North Carolina, how far apart to s
    curl --fail-with-body --silent --show-error "$BASE_URL/health"
    ```
 
-   A successful response is `{"status":"ok"}`. If the service is unavailable, check the base URL and retry. If you're hosting the service yourself, check your terminal or [deployment logs](deploy.md#diagnose-issues).
+   A successful response is `{"status":"ok"}`. If the service is unavailable, check the base URL and retry. If you're running the API locally, check that the server is still running.
 
 3. Request the planting recommendations for arugula:
 
