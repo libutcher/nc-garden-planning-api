@@ -1,6 +1,6 @@
 # Documentation style guide
 
-Use these conventions when contributing to the NC Garden Planning API documentation. Prioritize accuracy, usability, and consistency over rigid adherence to style rules.
+Use these conventions when contributing to the NC Garden Planning API documentation.
 
 ## Structure content by user need
 
