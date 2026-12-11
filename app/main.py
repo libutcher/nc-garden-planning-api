@@ -255,13 +255,11 @@ def create_app(database_url=None, sqlite_path=None):
     @app.get("/crops", summary="List crops", response_model=list[Crop], tags=["Crops"],
              responses={422: {"model": ValidationErrorResponse}, 503: error_response(CATALOG_UNAVAILABLE)})
     def list_crops(month: OptionalMonth = None, method: MethodFilter = None):
-        """List crops and their recommended planting windows. Use the optional filters to find
-        crops you can plant in a given month, using a particular planting method, or both.
-        If you use both filters, a crop must have a planting window that matches both.
+        """List crops and their recommended planting windows. Filter by month, planting method,
+        or both to find crops that meet your planting criteria.
 
-        The response includes all planting windows for each matching crop, not just the
-        ones that match your filters. If you omit both filters, the API returns every
-        crop. If no crops match, it returns an empty array.
+        Each matching crop includes its full seasonal planting schedule. If you omit both
+        filters, the API returns all crops. If no crops match, it returns an empty array.
         """
         return [crop_response(c) for c in read_crops()
                 if any(matches(w, month, method) for w in c["planting_windows"])]

@@ -62,13 +62,11 @@ Check that the database is reachable.
 
 `GET /crops`
 
-List crops and their recommended planting windows. Use the optional filters to find
-crops you can plant in a given month, using a particular planting method, or both.
-If you use both filters, a crop must have a planting window that matches both.
+List crops and their recommended planting windows. Filter by month, planting method,
+or both to find crops that meet your planting criteria.
 
-The response includes all planting windows for each matching crop, not just the
-ones that match your filters. If you omit both filters, the API returns every
-crop. If no crops match, it returns an empty array.
+Each matching crop includes its full seasonal planting schedule. If you omit both
+filters, the API returns all crops. If no crops match, it returns an empty array.
 
 #### Parameters
 
