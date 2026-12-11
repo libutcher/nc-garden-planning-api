@@ -129,20 +129,20 @@ Returns an array of objects with `crop_id`, `crop_name`, and `window`. Unlike th
 | `planting_date` | ISO date | Yes | Outdoor planting date in YYYY-MM-DD format. |
 | `method` | string | Yes | `seed` or `transplant`. |
 
-The API identifies the planting window matching the date and method, then adds the minimum and maximum days to harvest to the planting date. The dates are calculated independently of the actual growing conditions. A planting date outside a supported window returns HTTP 422 rather than an estimate.
+The API identifies the planting window matching the date and method, then adds the minimum and maximum days to harvest to the planting date. The dates are calculated independently of the actual growing conditions. A planting date outside a supported window or a method not recommended for the crop returns HTTP 422 rather than an estimate. These cases return distinct error messages so you can correct the appropriate parameter.
 
 ## Errors
 
 | Status | Meaning | What to do |
 | --- | --- | --- |
 | 404 | Unknown crop ID. | List crops to find a supported ID. |
-| 422 | Invalid or missing parameter, or unsupported planting date or method. | Check the query parameters and crop's planting windows. |
+| 422 | Invalid or missing parameter, or unsupported planting date or method. | Check the query parameters and the crop's supported methods and planting windows. |
 | 503 | Catalog or database unavailable. | Retry later. On a free Render service, allow for cold starts. |
 
 For application errors, the response contains a `detail` string. Framework validation errors contain a `detail` array describing the invalid fields.
 
 ```json
-{"detail": "Crop not found."}
+{"detail": "Crop not found. Use GET /crops to find a valid crop ID."}
 ```
 
 ## Data provenance
