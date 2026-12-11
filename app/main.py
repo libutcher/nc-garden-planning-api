@@ -24,7 +24,7 @@ METHOD_NOT_RECOMMENDED = (
     "Use GET /crops/{crop_id} to check its supported methods."
 )
 DATE_NOT_RECOMMENDED = (
-    "The planting date is outside the recommended windows for this crop and method. "
+    "The planting date is outside the recommended windows for this crop and method."
     "Use GET /crops/{crop_id} to check its planting windows."
 )
 HARVEST_OUT_OF_RANGE = (
