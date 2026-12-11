@@ -60,6 +60,16 @@ class Error(BaseModel):
     detail: str
 
 
+class ValidationIssue(BaseModel):
+    loc: list[str | int]
+    msg: str
+    type: str
+
+
+class ValidationErrorResponse(BaseModel):
+    detail: list[ValidationIssue]
+
+
 Month = Annotated[int, Query(ge=1, le=12, description="Calendar month (1 = January, 12 = December).")]
 
 
@@ -159,7 +169,8 @@ def create_app(database_url=None, sqlite_path=None):
                 for c in read_crops() for w in c["planting_windows"] if matches(w, month, method)]
 
     @app.get("/harvest-estimate", response_model=HarvestEstimate, tags=["Planning"],
-             responses={404: {"model": Error}, 503: {"model": Error}})
+             responses={404: {"model": Error}, 422: {"model": Error | ValidationErrorResponse},
+                        503: {"model": Error}})
     def harvest_estimate(crop_id: str, planting_date: date, method: Method):
         """Estimate a harvest date range for a supported outdoor planting date and method."""
         crop = find_crop(crop_id)
