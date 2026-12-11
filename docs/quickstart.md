@@ -1,0 +1,65 @@
+# Make your first API request
+
+Use the NC Garden Planning API to retrieve planting recommendations for a crop. The API returns JSON and does not require authentication.
+
+## Before you begin
+
+- [Run the API locally](../README.md#run-locally) or [deploy it to Render](deploy.md).
+- Use a terminal with [curl](https://curl.se/download.html) installed. The examples use Bash or Zsh.
+
+## Send a request
+
+1. In a new terminal, set the base URL. If you're using Render, replace the local URL with the HTTPS URL of your web service (without a trailing slash).
+
+   ```sh
+   export BASE_URL=http://localhost:8000
+   ```
+
+2. Verify that the API is ready:
+
+   ```sh
+   curl --fail-with-body --silent --show-error "$BASE_URL/health"
+   ```
+
+   A successful response is `{"status":"ok"}`. If the service is unavailable, check your terminal or [deployment logs](deploy.md#diagnose-issues).
+
+3. Request the planting recommendations for arugula:
+
+   ```sh
+   curl "$BASE_URL/crops/arugula"
+   ```
+
+   The response contains the crop's ID, name, in-row spacing, and planting windows:
+
+   ```json
+   {
+     "id": "arugula",
+     "name": "Arugula",
+     "spacing_inches_min": 6,
+     "spacing_inches_max": 9,
+     "planting_windows": [
+       {
+         "method": "seed",
+         "start": {"month": 2, "half": 1},
+         "end": {"month": 3, "half": 2},
+         "days_to_harvest_min": 40,
+         "days_to_harvest_max": 50
+       },
+       {
+         "method": "seed",
+         "start": {"month": 8, "half": 1},
+         "end": {"month": 9, "half": 2},
+         "days_to_harvest_min": 40,
+         "days_to_harvest_max": 50
+       }
+     ]
+   }
+   ```
+
+   Arugula can be direct-sown in two periods: February 1–March 31 and August 1–September 30. The days to harvest are an estimate from the outdoor planting date.
+
+## Next steps
+
+- [Build a planting schedule](tutorial.md) with multiple requests.
+- [Look up endpoints, parameters, and responses](api.md).
+- To experiment interactively, open the `/docs` path on your API's base URL.

@@ -14,26 +14,35 @@ flowchart LR
 
 The web service initializes the source-managed crop catalog in PostgreSQL on startup. Render supplies the internal connection string as `DATABASE_URL`.
 
+## Before you begin
+
+- Sign in to the [Render Dashboard](https://dashboard.render.com/).
+- Ensure Render can access the GitHub repository and that the branch you intend to deploy contains the application and [render.yaml](../render.yaml).
+
 ## Deploy
 
-1. Merge the API and Blueprint PRs.
-2. In your Render dashboard, select **New > Blueprint** and connect your GitHub repository.
-3. Review the resources described in [render.yaml](../render.yaml). Both plans are set to `free`. Confirm that the dashboard shows the expected cost before deploying.
-4. Deploy the Blueprint and wait for the database and web service to become available.
-5. Open the web service URL in the Render dashboard and append `/health`. Expect a JSON response of `{"status":"ok"}`.
-6. Append `/docs` to explore and send requests from the interactive API reference.
+1. In the Render Dashboard, select **New > Blueprint**.
+2. Connect the GitHub repository containing the Blueprint.
+3. Name the Blueprint, select your deployment branch (normally `main`), and leave the Blueprint path set to the root `render.yaml`.
+4. Review the resources and plans. Both are set to `free`. Confirm the expected cost before continuing.
+5. Select **Deploy Blueprint** and wait for the database and web service to become available.
+6. Copy the web service URL from the Render Dashboard.
+
+See [Render Blueprints](https://render.com/docs/infrastructure-as-code) for additional setup details.
 
 ## Verify a deployment
 
-Replace the URL with the actual Render web service URL:
+In your local terminal, replace the example URL with the actual Render web service URL (without a trailing slash):
 
 ```sh
 export BASE_URL="https://YOUR-SERVICE.onrender.com"
-curl --fail "$BASE_URL/health"
+curl --fail-with-body --silent --show-error "$BASE_URL/health"
 curl --fail "$BASE_URL/crops/tomatoes"
 curl --fail "$BASE_URL/calendar?month=4&method=seed"
 curl --fail "$BASE_URL/harvest-estimate?crop_id=tomatoes&planting_date=2027-04-15&method=transplant"
 ```
+
+A successful health check returns `{"status":"ok"}`. The other requests should return JSON crop data and harvest dates. Open the web service URL with `/docs` appended to make interactive requests, or follow the [quickstart](quickstart.md).
 
 ## Free-tier tradeoffs
 
