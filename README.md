@@ -12,7 +12,7 @@ To run the API locally:
 
 - [Python 3.12](https://www.python.org/downloads/) with pip and venv.
 - [Git](https://git-scm.com/downloads) to clone the repository.
-- [curl](https://curl.se/download.html) to run the request examples.
+- [curl](https://curl.se/download.html) 7.76.0 or later to run the request examples.
 - [PostgreSQL](https://www.postgresql.org/download/) (optional for local development; the default SQLite database is included with Python).
 
 Python dependencies are listed in [requirements.txt](requirements.txt) and installed during local setup.

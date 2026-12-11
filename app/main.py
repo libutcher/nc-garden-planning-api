@@ -32,7 +32,7 @@ HARVEST_OUT_OF_RANGE = (
 )
 CATALOG_UNAVAILABLE = "Crop catalog is temporarily unavailable."
 DATABASE_UNAVAILABLE = "Database unavailable."
-METHOD_DESCRIPTION = "Planting method: seed = direct sowing outdoors; transplant = moving established seedlings outdoors."
+METHOD_DESCRIPTION = "Planting method: `seed` = direct sowing outdoors; `transplant` = moving established seedlings outdoors."
 
 
 def error_response(message):
@@ -40,7 +40,7 @@ def error_response(message):
 
 
 class Method(str, Enum):
-    """Planting method: seed = direct sowing outdoors; transplant = moving established seedlings outdoors."""
+    """Planting method: `seed` = direct sowing outdoors; `transplant` = moving established seedlings outdoors."""
 
     seed = "seed"
     transplant = "transplant"
@@ -221,7 +221,7 @@ def create_app(database_url=None, sqlite_path=None):
             raise HTTPException(404, CROP_NOT_FOUND)
         return crop
 
-    @app.get("/", summary="Overview", response_model=ServiceOverview, tags=["Service"])
+    @app.get("/", summary="Get API overview", response_model=ServiceOverview, tags=["Service"])
     def overview():
         """Find the API reference, data source, and health endpoint.
 
