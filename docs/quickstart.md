@@ -2,7 +2,7 @@
 
 Find out when to plant a vegetable in Central North Carolina, how far apart to space your plants, and how many days to allow for harvest. In this quickstart, you'll look up planting recommendations for arugula and explore the JSON response.
 
-You can use the hosted API immediately or [start your own local instance](#start-the-api-locally).
+Make requests to the hosted API from your terminal or the [interactive API sandbox](https://nc-garden-planning-api.onrender.com/docs), or [run the API locally](#start-the-api-locally).
 
 ## Requirements
 
