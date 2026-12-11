@@ -32,7 +32,7 @@ HARVEST_OUT_OF_RANGE = (
 )
 CATALOG_UNAVAILABLE = "Crop catalog is temporarily unavailable."
 DATABASE_UNAVAILABLE = "Database unavailable."
-METHOD_DESCRIPTION = "Planting method: seed = direct sowing outdoors; transplant = planting a seedling outdoors."
+METHOD_DESCRIPTION = "Planting method: seed = direct sowing outdoors; transplant = moving established seedlings outdoors."
 
 
 def error_response(message):
@@ -40,7 +40,7 @@ def error_response(message):
 
 
 class Method(str, Enum):
-    """Planting method: seed = direct sowing outdoors; transplant = planting a seedling outdoors."""
+    """Planting method: seed = direct sowing outdoors; transplant = moving established seedlings outdoors."""
 
     seed = "seed"
     transplant = "transplant"

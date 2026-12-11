@@ -73,7 +73,7 @@ filters, the API returns all crops. If no crops match, it returns an empty array
 | Name | Location | Type | Required | Description | Example |
 | --- | --- | --- | --- | --- | --- |
 | `month` | query | integer | No | Calendar month (1 = January, 12 = December). Minimum: 1. Maximum: 12. | `2` |
-| `method` | query | [`Method`](#method) | No | Planting method: seed = direct sowing outdoors; transplant = planting a seedling outdoors. Omit to include both methods. | `seed` |
+| `method` | query | [`Method`](#method) | No | Planting method: seed = direct sowing outdoors; transplant = moving established seedlings outdoors. Omit to include both methods. | `seed` |
 
 #### Responses
 
@@ -145,7 +145,7 @@ selected month. If no planting windows match, the API returns an empty array.
 | Name | Location | Type | Required | Description | Example |
 | --- | --- | --- | --- | --- | --- |
 | `month` | query | integer | Yes | Calendar month (1 = January, 12 = December). Minimum: 1. Maximum: 12. | `4` |
-| `method` | query | [`Method`](#method) | No | Planting method: seed = direct sowing outdoors; transplant = planting a seedling outdoors. Omit to include both methods. | `seed` |
+| `method` | query | [`Method`](#method) | No | Planting method: seed = direct sowing outdoors; transplant = moving established seedlings outdoors. Omit to include both methods. | `seed` |
 
 #### Responses
 
@@ -179,7 +179,7 @@ method or out-of-season planting date returns HTTP 422 with recovery guidance.
 | --- | --- | --- | --- | --- | --- |
 | `crop_id` | query | string | Yes | Stable crop identifier. | `sweet-corn` |
 | `planting_date` | query | string (date) | Yes | Outdoor planting date (YYYY-MM-DD). | `2027-04-15` |
-| `method` | query | [`Method`](#method) | Yes | Planting method: seed = direct sowing outdoors; transplant = planting a seedling outdoors. | `seed` |
+| `method` | query | [`Method`](#method) | Yes | Planting method: seed = direct sowing outdoors; transplant = moving established seedlings outdoors. | `seed` |
 
 #### Responses
 
@@ -382,7 +382,7 @@ a cold start, check the service logs and database health.
 
 ### Method
 
-Planting method: seed = direct sowing outdoors; transplant = planting a seedling outdoors.
+Planting method: seed = direct sowing outdoors; transplant = moving established seedlings outdoors.
 
 Allowed values: `seed`, `transplant`.
 
