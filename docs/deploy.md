@@ -26,7 +26,7 @@ You don't need to install Python or PostgreSQL locally to deploy the API. Render
 
 ## Deploy
 
-1. In the Render Dashboard, select **New > Blueprint**.
+1. In the Render Dashboard, select **New** > **Blueprint**.
 2. Connect your copy of the GitHub repository. If prompted, authorize Render to access it.
 3. Name the Blueprint, select the branch containing the application and [render.yaml](../render.yaml) (typically `main`), and use the default Blueprint path, `render.yaml`.
 4. Review the new resources and their plans. The web service and database are both configured to use free plans. Confirm the expected cost before continuing.

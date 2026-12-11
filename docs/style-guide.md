@@ -22,6 +22,7 @@ Link to the relevant document rather than maintaining the same instructions in m
 - Start procedures with prerequisites. Say where commands run, identify placeholders, and show how to recognize success.
 - Use numbered lists for sequences and bulleted lists for unordered information.
 - Use code formatting for paths, commands, field names, enum values, and literal output.
+- Bold UI labels. Leave menu-path separators unbolded (for example, **New** > **Blueprint**).
 - Use fenced code blocks with a language identifier (`sh`, `json`, or `python`).
 - Use descriptive link text rather than "click here."
 - Use complete sentences in descriptions. Keep labels and headings concise.
