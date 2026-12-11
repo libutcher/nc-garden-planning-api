@@ -32,8 +32,6 @@ flowchart LR
 
 The API continues to serve the previous committed catalog while a refresh runs. A failed refresh rolls back, leaving the existing data available. Repeated runs update source-managed records without creating duplicates. The job does not fetch live data from NC State Extension.
 
-Render bills cron jobs separately, with a minimum charge of $1 per month per job. See [Cron jobs](https://render.com/docs/cronjobs#compute-plans-and-billing).
-
 ## Requirements
 
 - A [GitHub account](https://github.com/) and a fork of the [NC Garden Planning API repository](https://github.com/libutcher/nc-garden-planning-api), or your own copy hosted on GitHub.
