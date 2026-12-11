@@ -55,10 +55,6 @@ curl --fail "$BASE_URL/harvest-estimate?crop_id=tomatoes&planting_date=2027-04-1
 
 A successful health check returns `{"status":"ok"}`. The other requests should return JSON crop data and harvest dates. Open the web service URL with `/docs` appended to make interactive requests, or follow the [quickstart](quickstart.md).
 
-## Manage deployment costs
-
-Render bills for the selected compute resources and database storage. Review your estimated cost before deploying, monitor usage in the Render Dashboard, and consult [Render pricing](https://render.com/pricing) before changing plans or storage. Paid resources remain subject to billing even when idle.
-
 ## Diagnose issues
 
 - **Build fails:** Check the Build Logs for dependency installation or Python version errors.
