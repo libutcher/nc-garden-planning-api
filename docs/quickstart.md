@@ -1,6 +1,6 @@
 # Make your first API request
 
-Use the NC Garden Planning API to retrieve planting recommendations for a crop. The API returns JSON and does not require authentication.
+Find out when to plant a vegetable in Central North Carolina, how far apart to space your plants, and how many days to allow for harvest. In this quickstart, you'll look up planting recommendations for arugula and explore the JSON response.
 
 ## Requirements
 
