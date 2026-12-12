@@ -32,7 +32,7 @@ flowchart LR
 | `nc-garden-planning-api` (web service) | Continuously, after a successful pre-deploy command | Runs FastAPI, serving HTTPS requests and reading the catalog. The API process does not import data when it starts. |
 | `nc-garden-planning-db` (PostgreSQL) | Continuously | Persists the catalog independently of deploys. Render supplies its internal connection string to the web service as `DATABASE_URL`. |
 
-The running API continues to serve the previous catalog while a refresh runs. If the pre-deploy command fails, the deploy fails, the transaction rolls back, and Render keeps serving the previous version with its existing catalog. Repeated runs update source-managed records without creating duplicates. The command does not fetch live data from NC State Extension.
+The running API continues to serve the previous catalog while a refresh runs. If the catalog import fails before the transaction commits, the database changes roll back. If the pre-deploy command fails, Render stops the deployment and continues serving the previous application version, if one exists. Repeated runs update source-managed records without creating duplicates. The command does not fetch live data from NC State Extension.
 
 ## Requirements
 
