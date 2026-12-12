@@ -1,7 +1,6 @@
 """REST endpoints for outdoor planting in Central North Carolina."""
 import logging
 import os
-from contextlib import asynccontextmanager
 from datetime import date, timedelta
 from enum import Enum
 from typing import Annotated, Any, Literal
@@ -193,11 +192,6 @@ def create_app(database_url=None, sqlite_path=None):
         sqlite_path or os.getenv("SQLITE_PATH", "garden.db"),
     )
 
-    @asynccontextmanager
-    async def lifespan(application):
-        db.initialize()
-        yield
-
     app = FastAPI(
         title="NC Garden Planning API",
         version="0.1.0",
@@ -206,7 +200,6 @@ def create_app(database_url=None, sqlite_path=None):
             "Central North Carolina. Dates are approximate and vary with weather and cultivar. "
             f"Source: [NC State Extension planting calendar]({SOURCE_URL})."
         ),
-        lifespan=lifespan,
     )
 
     # Permit the public portfolio to read the public API from a browser.
@@ -222,7 +215,8 @@ def create_app(database_url=None, sqlite_path=None):
         try:
             return db.crops()
         except Exception:
-            logger.exception("Unable to read crop catalog")
+            logger.exception("Unable to read crop catalog. If the database is new, "
+                             "run python -m scripts.refresh_catalog.")
             raise HTTPException(503, CATALOG_UNAVAILABLE) from None
 
     def find_crop(crop_id):
@@ -258,7 +252,8 @@ def create_app(database_url=None, sqlite_path=None):
             with db.connect() as conn:
                 conn.execute("SELECT 1 FROM crops LIMIT 1").fetchone()
         except Exception:
-            logger.exception("Database health check failed")
+            logger.exception("Database health check failed. If the database is new, "
+                             "run python -m scripts.refresh_catalog.")
             raise HTTPException(503, DATABASE_UNAVAILABLE) from None
         return {"status": "ok"}
 

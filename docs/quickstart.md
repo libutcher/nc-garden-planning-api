@@ -80,13 +80,21 @@ To run the API locally, install [Python 3.12](https://www.python.org/downloads/)
    pip install -r requirements.txt
    ```
 
-3. Start the server:
+3. Initialize the local SQLite database:
+
+   ```sh
+   python -m scripts.refresh_catalog
+   ```
+
+   Run this command again after editing the crop dataset.
+
+4. Start the server:
 
    ```sh
    uvicorn app.main:app --reload
    ```
 
-   The API initializes a local SQLite database and listens at `http://localhost:8000`. Keep the server running while you make requests.
+   The API reads the initialized database and listens at `http://localhost:8000`. Keep the server running while you make requests.
 
 In a new terminal, follow [Send a request](#send-a-request) using the local base URL.
 
